@@ -180,10 +180,14 @@ export const RoundCamera = forwardRef<RoundCameraRef, RoundCameraProps>(
             });
             const microphonePrepared = await prepareMicrophone();
             if (liveOverlayOutput) {
-              const branding = Platform.OS === 'android'
-                ? await waitForOptionalRecordingAsset(loadLiveOverlayBrandingUris())
-                : await loadLiveOverlayBrandingUris();
-              if (!branding && Platform.OS === 'android') {
+              const brandingStartedAt = Date.now();
+              const branding = await waitForOptionalRecordingAsset(loadLiveOverlayBrandingUris());
+              logVideoDiagnostic('recording branding asset wait completed', {
+                elapsedMs: Date.now() - brandingStartedAt,
+                available: !!branding,
+                platform: Platform.OS,
+              });
+              if (!branding) {
                 logVideoDiagnostic('recording proceeding without optional branding assets');
               }
               await liveOverlayOutput.startRecording(
@@ -463,14 +467,18 @@ export const RoundCamera = forwardRef<RoundCameraRef, RoundCameraProps>(
         onStarted={() => {
           // Prepare native resources before ReadyScreen starts any countdown audio.
           logVideoDiagnostic('native camera started; preparing recording resources');
-          if (Platform.OS === 'android') {
-            // Branding is optional and Metro may be unreachable. Its download
-            // must not turn a running camera into a camera-readiness timeout.
-            void loadLiveOverlayBrandingUris();
-            void prepareMicrophone().then(() => onReady());
-          } else {
-            void Promise.all([prepareMicrophone(), loadLiveOverlayBrandingUris()]).then(() => onReady());
-          }
+          const startedAt = Date.now();
+          // Branding is optional on both platforms. A fresh install may need
+          // to load its assets while the camera and microphone become ready.
+          void loadLiveOverlayBrandingUris();
+          void prepareMicrophone().then((microphoneReady) => {
+            logVideoDiagnostic('native camera recording resources prepared', {
+              elapsedMs: Date.now() - startedAt,
+              microphoneReady,
+              platform: Platform.OS,
+            });
+            onReady();
+          }).catch((error) => onError(error));
         }}
         orientationSource="custom"
         outputs={cameraOutputs}
