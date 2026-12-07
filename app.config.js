@@ -15,7 +15,6 @@ module.exports = ({ config }) => {
       sharePlayPrototypeEnabled,
       sharePlayEnvironment: `${isStaging ? 'staging' : 'main'}:${process.env.EXPO_PUBLIC_CATALOG_ENVIRONMENT ?? 'production'}`,
     },
-    plugins: [...(config.plugins ?? []), 'expo-mail-composer'],
     name: isPreview
       ? 'WHATZ IT? Preview'
       : isStaging

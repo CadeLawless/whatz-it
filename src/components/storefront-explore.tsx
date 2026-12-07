@@ -26,6 +26,7 @@ import {
   type CatalogDiscoveryRepository,
 } from '@/catalog/catalog-discovery';
 import type { CatalogDeck, CatalogSnapshot } from '@/catalog/catalog-snapshot';
+import { configuredDevPreviewEnabled } from '@/catalog/catalog-feature';
 import { CatalogCoverImage } from '@/components/catalog-cover-image';
 import { ConfirmationPrompt } from '@/components/confirmation-prompt';
 import { OwnedCoverOverlay } from '@/components/owned-cover-overlay';
@@ -133,6 +134,7 @@ export const StorefrontExplore = forwardRef<
   const commerceTesting = useCommerceTesting();
   const ownedDeckIds = useOwnedDeckIds();
   const availability = useStorefrontAvailability(catalog);
+  const developmentPreview = configuredDevPreviewEnabled();
   const restoreNoticePending = useRef(false);
   const [testingPrompt, setTestingPrompt] = useState<'new-device' | 'reset-ownership' | null>(null);
   const searchInputRef = useRef<TextInput>(null);
@@ -160,15 +162,15 @@ export const StorefrontExplore = forwardRef<
   const activeSectionPosition = useSharedValue(section === 'decks' ? 1 : 0);
   const displayedDecks = useMemo(
     () => sortStorefrontItems(
-      decks.filter((deck) => availability.deckIds.has(deck.id)),
+      decks.filter((deck) => developmentPreview || availability.deckIds.has(deck.id)),
       alphabeticalStorefrontOrder(decks),
       (deck) => ownedDeckIds.has(deck.id),
     ),
-    [availability.deckIds, decks, ownedDeckIds],
+    [availability.deckIds, decks, developmentPreview, ownedDeckIds],
   );
   const displayedBundles = useMemo(
     () => sortStorefrontItems(
-      bundles.filter((bundle) => availability.bundleIds.has(bundle.id)),
+      bundles.filter((bundle) => developmentPreview || availability.bundleIds.has(bundle.id)),
       catalog.bundles
         .filter((bundle) => bundle.access === 'paid')
         .sort((left, right) => left.order - right.order)
@@ -176,7 +178,7 @@ export const StorefrontExplore = forwardRef<
       (bundle) => bundle.deckIds.length > 0
         && bundle.deckIds.every((deckId) => ownedDeckIds.has(deckId)),
     ),
-    [availability.bundleIds, bundles, catalog.bundles, ownedDeckIds],
+    [availability.bundleIds, bundles, catalog.bundles, developmentPreview, ownedDeckIds],
   );
 
   useEffect(() => {

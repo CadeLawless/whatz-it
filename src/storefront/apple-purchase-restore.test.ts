@@ -8,6 +8,7 @@ import {
   collectApplePurchasesForRestore,
   reconcileApplePurchases,
 } from './apple-purchase-restore';
+import { APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID } from './lifetime-access';
 
 const entitlements: CommerceEntitlements = {
   installationId: 'installation-1',
@@ -34,6 +35,26 @@ function purchase(overrides: Partial<Purchase> = {}): Purchase {
 }
 
 describe('Apple purchase restoration', () => {
+  it('restores a hidden lifetime offer product from StoreKit', async () => {
+    const allAccess = { ...entitlements, allAccess: true, deckIds: ['worship-icons', 'future-deck'] };
+    const verified: string[] = [];
+    const result = await reconcileApplePurchases({
+      purchases: [purchase({ productId: APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID })],
+      knownProductIds: new Set([APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID]),
+      verify: async (signedTransaction) => {
+        verified.push(signedTransaction);
+        return allAccess;
+      },
+      finish: async () => {},
+      fetchEntitlements: async () => allAccess,
+      persistEntitlements: async () => {},
+      prepareEntitledDecks: async () => {},
+    });
+    assert.deepEqual(verified, ['signed-transaction-1']);
+    assert.equal(result.entitlements.allAccess, true);
+    assert.deepEqual(result.entitlements.deckIds, ['worship-icons', 'future-deck']);
+  });
+
   it('always synchronizes StoreKit before taking the restore snapshot', async () => {
     const calls: string[] = [];
     const purchases = [purchase()];
