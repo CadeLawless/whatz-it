@@ -27,8 +27,8 @@ const bundleCatalog: PortableCatalog =
 /* DECK_MANAGER_CATALOG_START */
 {
     "schemaVersion": 5,
-    "revision": 77,
-    "updatedAt": "2026-11-21T04:46:30Z",
+    "revision": 78,
+    "updatedAt": "2026-12-07T06:35:29Z",
     "decks": [
         {
             "id": "celebrity-shuffle",
@@ -14609,6 +14609,214 @@ const bundleCatalog: PortableCatalog =
                 }
             },
             "cards": []
+        },
+        {
+            "id": "christmas-music",
+            "order": 37,
+            "title": "Christmas Music",
+            "description": "All the Christmas songs stuck in your head every December!",
+            "coverImage": "assets/images/decks/baseline/d6e7c2dbae5c5207850eb932711cadc2b4f6827eb0c4ca33686e1937a01f6125.webp",
+            "version": 1,
+            "cardContentVersion": 1,
+            "cardCount": 62,
+            "featuredCards": [
+                {
+                    "id": "jingle-bells",
+                    "text": "Jingle Bells"
+                },
+                {
+                    "id": "frosty-the-snowman",
+                    "text": "Frosty the Snowman"
+                },
+                {
+                    "id": "mistletoe",
+                    "text": "Mistletoe",
+                    "byline": "Justin Bieber"
+                },
+                {
+                    "id": "white-christmas",
+                    "text": "White Christmas"
+                },
+                {
+                    "id": "silent-night",
+                    "text": "Silent Night"
+                },
+                {
+                    "id": "christmas-tree-farm",
+                    "text": "Christmas Tree Farm",
+                    "byline": "Taylor Swift"
+                }
+            ],
+            "tags": [
+                "music",
+                "christmas",
+                "christmas songs",
+                "songs",
+                "artists",
+                "singing",
+                "christmas music",
+                "holiday music",
+                "holiday",
+                "christmas",
+                "xmas"
+            ],
+            "access": "paid",
+            "price": 1.99,
+            "storeProducts": {
+                "apple": {
+                    "productId": "com.cadelawless.whatzit.deck.christmas_music",
+                    "status": "available"
+                }
+            },
+            "cards": []
+        },
+        {
+            "id": "christmas-movies",
+            "order": 38,
+            "title": "Christmas Movies",
+            "description": "Guess iconic Christmas classics and the movies everyone debates whether they actually count.",
+            "coverImage": "assets/images/decks/baseline/0834b867f89a15cfe44dee9e6d48542a5df4c5514e7544960e9b936c97c1ca27.webp",
+            "version": 1,
+            "cardContentVersion": 1,
+            "cardCount": 57,
+            "featuredCards": [
+                {
+                    "id": "elf",
+                    "text": "Elf"
+                },
+                {
+                    "id": "home-alone",
+                    "text": "Home Alone"
+                },
+                {
+                    "id": "the-polar-express",
+                    "text": "The Polar Express"
+                },
+                {
+                    "id": "die-hard",
+                    "text": "Die Hard"
+                },
+                {
+                    "id": "miracle-on-34th-street",
+                    "text": "Miracle on 34th Street"
+                }
+            ],
+            "tags": [
+                "Christmas",
+                "Movies",
+                "Christmas movies",
+                "holiday",
+                "holiday movies"
+            ],
+            "access": "paid",
+            "price": 1.99,
+            "storeProducts": {
+                "apple": {
+                    "productId": "com.cadelawless.whatzit.deck.christmas_movies",
+                    "status": "available"
+                }
+            },
+            "cards": []
+        },
+        {
+            "id": "christmas",
+            "order": 39,
+            "title": "Christmas",
+            "description": "Everything about the most wonderful time of the year!",
+            "coverImage": "assets/images/decks/baseline/449779900662ae2dddf86c89e90f47577022c69c7b48015f7177a4c43d643e07.webp",
+            "version": 1,
+            "cardContentVersion": 1,
+            "cardCount": 122,
+            "featuredCards": [
+                {
+                    "id": "santa-claus",
+                    "text": "Santa Claus"
+                },
+                {
+                    "id": "eggnog",
+                    "text": "Eggnog"
+                },
+                {
+                    "id": "mistletoe",
+                    "text": "Mistletoe"
+                },
+                {
+                    "id": "advent-calendar",
+                    "text": "Advent Calendar"
+                },
+                {
+                    "id": "elf-on-the-shelf",
+                    "text": "Elf on the Shelf"
+                }
+            ],
+            "tags": [
+                "christmas",
+                "holidays",
+                "holiday",
+                "xmas",
+                "december"
+            ],
+            "access": "paid",
+            "price": 1.99,
+            "storeProducts": {
+                "apple": {
+                    "productId": "com.cadelawless.whatzit.deck.christmas",
+                    "status": "available"
+                }
+            },
+            "cards": []
+        },
+        {
+            "id": "new-years",
+            "order": 40,
+            "title": "New Years",
+            "description": "3...2...1...Happy New Year!",
+            "coverImage": "assets/images/decks/baseline/d97a823912e119dfc4e0ac6043b2b798fd31c376cc8eb4075604e2d85e70226c.webp",
+            "version": 1,
+            "cardContentVersion": 1,
+            "cardCount": 83,
+            "featuredCards": [
+                {
+                    "id": "midnight",
+                    "text": "Midnight"
+                },
+                {
+                    "id": "ball-drop",
+                    "text": "Ball Drop"
+                },
+                {
+                    "id": "times-square",
+                    "text": "Times Square"
+                },
+                {
+                    "id": "midnight-kiss",
+                    "text": "Midnight Kiss"
+                },
+                {
+                    "id": "new-year-s-resolution",
+                    "text": "New Year's Resolution"
+                },
+                {
+                    "id": "drink-more-water",
+                    "text": "Drink More Water"
+                }
+            ],
+            "tags": [
+                "new year",
+                "new year eve",
+                "near years eve",
+                "holiday",
+                "christmas"
+            ],
+            "access": "paid",
+            "price": 1.99,
+            "storeProducts": {
+                "apple": {
+                    "productId": "com.cadelawless.whatzit.deck.new_years",
+                    "status": "available"
+                }
+            },
+            "cards": []
         }
     ],
     "bundles": [
@@ -14638,13 +14846,43 @@ const bundleCatalog: PortableCatalog =
             ]
         },
         {
-            "id": "christianity",
+            "id": "christmas",
             "order": 2,
+            "title": "Christmas Season",
+            "description": "Christmas Movies, Christmas Music, and all things to do with Christmastime.",
+            "access": "paid",
+            "price": 4.99,
+            "version": 1,
+            "storeProducts": {
+                "apple": {
+                    "productId": "com.cadelawless.whatzit.bundle.christmas",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "com.cadelawless.whatzit.bundle.christmas.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "com.cadelawless.whatzit.bundle.christmas.owned_2",
+                            "status": "available"
+                        }
+                    }
+                }
+            },
+            "deckIds": [
+                "christmas",
+                "christmas-movies",
+                "christmas-music"
+            ]
+        },
+        {
+            "id": "christianity",
+            "order": 3,
             "title": "Christianity",
             "description": "If you're a Christian or grew up in the church, these decks are for you!",
             "access": "paid",
             "price": 6.99,
-            "version": 1,
+            "version": 2,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.christianity",
@@ -14674,12 +14912,12 @@ const bundleCatalog: PortableCatalog =
         },
         {
             "id": "on-the-big-screen",
-            "order": 3,
+            "order": 4,
             "title": "On The Big Screen",
             "description": "Lights. Camera. Action! Think you know your movies? Grab all of our movie decks together in one bundle.",
             "access": "paid",
             "price": 8.99,
-            "version": 2,
+            "version": 3,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.on_the_big_screen",
@@ -14713,41 +14951,6 @@ const bundleCatalog: PortableCatalog =
             ]
         },
         {
-            "id": "hello-fall",
-            "order": 4,
-            "title": "Hello, Fall!",
-            "description": "Cozy up with our seasonal mix of fall decks, including Halloween, Thanksgiving, Fall Favorites, and Horror Movies.",
-            "access": "paid",
-            "price": 6.99,
-            "version": 3,
-            "storeProducts": {
-                "apple": {
-                    "productId": "com.cadelawless.whatzit.bundle.hello_fall",
-                    "status": "available",
-                    "ownedDeckCountProducts": {
-                        "1": {
-                            "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_1",
-                            "status": "available"
-                        },
-                        "2": {
-                            "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_2",
-                            "status": "available"
-                        },
-                        "3": {
-                            "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_3",
-                            "status": "available"
-                        }
-                    }
-                }
-            },
-            "deckIds": [
-                "halloween",
-                "thanksgiving",
-                "fall-favorites",
-                "horror-movies"
-            ]
-        },
-        {
             "id": "superhero-essentials",
             "order": 5,
             "title": "Superhero Essentials",
@@ -14775,6 +14978,41 @@ const bundleCatalog: PortableCatalog =
                 "villians",
                 "heroes",
                 "superhero-movies"
+            ]
+        },
+        {
+            "id": "hello-fall",
+            "order": 6,
+            "title": "Hello, Fall!",
+            "description": "Cozy up with our seasonal mix of fall decks, including Halloween, Thanksgiving, Fall Favorites, and Horror Movies.",
+            "access": "paid",
+            "price": 6.99,
+            "version": 4,
+            "storeProducts": {
+                "apple": {
+                    "productId": "com.cadelawless.whatzit.bundle.hello_fall",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_2",
+                            "status": "available"
+                        },
+                        "3": {
+                            "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_3",
+                            "status": "available"
+                        }
+                    }
+                }
+            },
+            "deckIds": [
+                "thanksgiving",
+                "halloween",
+                "fall-favorites",
+                "horror-movies"
             ]
         }
     ],
@@ -14817,7 +15055,11 @@ const bundleCatalog: PortableCatalog =
             "superhero-movies",
             "international-cuisine",
             "name-that-brand",
-            "game-night"
+            "game-night",
+            "christmas-music",
+            "christmas-movies",
+            "christmas",
+            "new-years"
         ]
     }
 }
@@ -14826,6 +15068,7 @@ const bundleCatalog: PortableCatalog =
 const deckCoverImages: Record<string, number> =
 /* DECK_MANAGER_COVERS_START */
 {
+  "assets/images/decks/baseline/0834b867f89a15cfe44dee9e6d48542a5df4c5514e7544960e9b936c97c1ca27.webp": require("../../assets/images/decks/baseline/0834b867f89a15cfe44dee9e6d48542a5df4c5514e7544960e9b936c97c1ca27.webp"),
   "assets/images/decks/baseline/10ebcc882e3dd32c678085295641bb776cd38243c3f0fe5c9b9ab455b6ae41f0.webp": require("../../assets/images/decks/baseline/10ebcc882e3dd32c678085295641bb776cd38243c3f0fe5c9b9ab455b6ae41f0.webp"),
   "assets/images/decks/baseline/215a98b84f2bca55770cb39f022d373dda076ea9e007b0203edb102d2a204997.webp": require("../../assets/images/decks/baseline/215a98b84f2bca55770cb39f022d373dda076ea9e007b0203edb102d2a204997.webp"),
   "assets/images/decks/baseline/260b4b5eb65af62f6d547973c0d7990b7af3bca713d2a3edbf88a26e452c8238.webp": require("../../assets/images/decks/baseline/260b4b5eb65af62f6d547973c0d7990b7af3bca713d2a3edbf88a26e452c8238.webp"),
@@ -14833,6 +15076,7 @@ const deckCoverImages: Record<string, number> =
   "assets/images/decks/baseline/3477ebe64b6ef8415d0cc1e5df469eca6d31077cafff7731395d08381c4cbb6b.webp": require("../../assets/images/decks/baseline/3477ebe64b6ef8415d0cc1e5df469eca6d31077cafff7731395d08381c4cbb6b.webp"),
   "assets/images/decks/baseline/3e6b2f069c9b417830adca343edea9d9c9f5fa26b2af8af7609652b5bc8981e8.webp": require("../../assets/images/decks/baseline/3e6b2f069c9b417830adca343edea9d9c9f5fa26b2af8af7609652b5bc8981e8.webp"),
   "assets/images/decks/baseline/43527d67510b77bf4580d5ebe35926aba0dcc57c5b6eff043cc6d6dd56d9ce4c.webp": require("../../assets/images/decks/baseline/43527d67510b77bf4580d5ebe35926aba0dcc57c5b6eff043cc6d6dd56d9ce4c.webp"),
+  "assets/images/decks/baseline/449779900662ae2dddf86c89e90f47577022c69c7b48015f7177a4c43d643e07.webp": require("../../assets/images/decks/baseline/449779900662ae2dddf86c89e90f47577022c69c7b48015f7177a4c43d643e07.webp"),
   "assets/images/decks/baseline/4f900c020a2bb93242b3475fe27e0480ed705d193f54bdf1e7b24f5393c4ac9c.webp": require("../../assets/images/decks/baseline/4f900c020a2bb93242b3475fe27e0480ed705d193f54bdf1e7b24f5393c4ac9c.webp"),
   "assets/images/decks/baseline/58c149a77f992ee0710983bf7f9c449c42a890a4659e98178347a057c54052c5.webp": require("../../assets/images/decks/baseline/58c149a77f992ee0710983bf7f9c449c42a890a4659e98178347a057c54052c5.webp"),
   "assets/images/decks/baseline/598cb805c9a5dd035fd21bcb4aaf187a1d89ff1c9dc6f492c0f6fc6383585d48.webp": require("../../assets/images/decks/baseline/598cb805c9a5dd035fd21bcb4aaf187a1d89ff1c9dc6f492c0f6fc6383585d48.webp"),
@@ -14853,6 +15097,8 @@ const deckCoverImages: Record<string, number> =
   "assets/images/decks/baseline/b01947704f292e52c164584a8ffa1a3b682370bd6029785926ee86902326d101.webp": require("../../assets/images/decks/baseline/b01947704f292e52c164584a8ffa1a3b682370bd6029785926ee86902326d101.webp"),
   "assets/images/decks/baseline/b21d005ca2afc120208f2b071221174800e6a3bacb709fe74b682a64496cbc1a.webp": require("../../assets/images/decks/baseline/b21d005ca2afc120208f2b071221174800e6a3bacb709fe74b682a64496cbc1a.webp"),
   "assets/images/decks/baseline/ce1169dda5d22368842fab1a82b0767e1c3fd8b14b6ec4a9ebd025363a3d530d.webp": require("../../assets/images/decks/baseline/ce1169dda5d22368842fab1a82b0767e1c3fd8b14b6ec4a9ebd025363a3d530d.webp"),
+  "assets/images/decks/baseline/d6e7c2dbae5c5207850eb932711cadc2b4f6827eb0c4ca33686e1937a01f6125.webp": require("../../assets/images/decks/baseline/d6e7c2dbae5c5207850eb932711cadc2b4f6827eb0c4ca33686e1937a01f6125.webp"),
+  "assets/images/decks/baseline/d97a823912e119dfc4e0ac6043b2b798fd31c376cc8eb4075604e2d85e70226c.webp": require("../../assets/images/decks/baseline/d97a823912e119dfc4e0ac6043b2b798fd31c376cc8eb4075604e2d85e70226c.webp"),
   "assets/images/decks/baseline/da258ee14f1d0e068798b565afee968ad15973f276a5d73572d3129d3dfe1e80.webp": require("../../assets/images/decks/baseline/da258ee14f1d0e068798b565afee968ad15973f276a5d73572d3129d3dfe1e80.webp"),
   "assets/images/decks/baseline/dbedf08c6035b174fa1927afa55edfd4bd44710955f2a520a70666aa7d9390d6.webp": require("../../assets/images/decks/baseline/dbedf08c6035b174fa1927afa55edfd4bd44710955f2a520a70666aa7d9390d6.webp"),
   "assets/images/decks/baseline/e64c29e0e905e90ba205db0812119ab9896965a8482b40f456b1abf9b4f31776.webp": require("../../assets/images/decks/baseline/e64c29e0e905e90ba205db0812119ab9896965a8482b40f456b1abf9b4f31776.webp"),
