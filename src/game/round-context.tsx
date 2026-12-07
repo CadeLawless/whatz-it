@@ -363,6 +363,11 @@ export function RoundProvider({ children }: PropsWithChildren) {
   }, [startRecordingSegment]);
 
   const suspendCameraSession = useCallback(() => {
+    logVideoDiagnostic('suspending camera session', {
+      recordingActive: recordingActive.current,
+      hasPendingPreparation: !!preparationPromise.current,
+      hasPendingStart: !!startingPromise.current,
+    });
     cameraReady.current = false;
     recordingActive.current = false;
     recordingStartedAt.current = null;
@@ -405,6 +410,11 @@ export function RoundProvider({ children }: PropsWithChildren) {
   }, []);
 
   const pauseRecording = useCallback(async () => {
+    logVideoDiagnostic('pause recording requested', {
+      recordingActive: recordingActive.current,
+      hasPendingPreparation: !!preparationPromise.current,
+      hasPendingStart: !!startingPromise.current,
+    });
     if (segmentStoppingPromise.current) return segmentStoppingPromise.current;
     segmentStoppingPromise.current = (async () => {
       await startingPromise.current;
@@ -480,6 +490,10 @@ export function RoundProvider({ children }: PropsWithChildren) {
   ]);
 
   const finishCameraSession = useCallback(() => {
+    logVideoDiagnostic('finishing camera session', {
+      recordingActive: recordingActive.current,
+      hasPendingPreparation: !!preparationPromise.current,
+    });
     cameraReady.current = false;
     recordingActive.current = false;
     setIsRecording(false);
@@ -900,7 +914,13 @@ export function RoundProvider({ children }: PropsWithChildren) {
         const videoPreferences = await loadVideoPreferences().catch(() => ({ classic: false, 'pass-n-play': false, microphone: false }));
         roundRecordingEnabled.current = videoPreferences[mode];
         roundMicrophoneEnabled.current = videoPreferences.microphone;
+        logVideoDiagnostic('round capture preferences loaded', {
+          mode,
+          recordingEnabled: roundRecordingEnabled.current,
+          microphoneEnabled: roundMicrophoneEnabled.current,
+        });
         if (mode === 'pass-n-play' || !roundRecordingEnabled.current) {
+          logVideoDiagnostic('clearing previous camera session before round configuration', { mode });
           await cancelRecording();
           setCameraEnabled(false);
           setMicrophoneEnabled(false);
