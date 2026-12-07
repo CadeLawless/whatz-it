@@ -271,22 +271,35 @@ export function RoundProvider({ children }: PropsWithChildren) {
         logVideoDiagnostic('camera became ready before wait began');
         return 'ready' as const;
       }
-      const ready = await new Promise<boolean>((resolve) => {
+      const waitForCameraStart = (attempt: number, timeoutMs: number) => new Promise<boolean>((resolve) => {
         const timeout = setTimeout(() => {
           cameraReadyResolver.current = null;
           warnVideoDiagnostic(
             'camera readiness wait timed out',
-            new Error('Camera did not report ready within 12 seconds'),
+            new Error(`Camera did not report ready within ${timeoutMs} ms`),
+            { attempt, timeoutMs },
           );
           resolve(false);
-        }, 12000);
+        }, timeoutMs);
         cameraReadyResolver.current = (value) => {
           clearTimeout(timeout);
-          logVideoDiagnostic('camera readiness resolver completed', { value });
+          logVideoDiagnostic('camera readiness resolver completed', { attempt, value });
           resolve(value);
         };
       });
-      // Keep a slow camera mounted so its eventual onStarted event can make Retry work.
+      let ready = await waitForCameraStart(1, 6000);
+      if (!ready && !recordingCancelled.current) {
+        // A cold iOS session can miss its first onStarted callback. Toggling
+        // isActive gives it the same restart that makes manual Retry succeed.
+        logVideoDiagnostic('automatically restarting camera after first readiness timeout');
+        cameraReady.current = false;
+        setCameraEnabled(false);
+        await new Promise<void>((resolve) => setTimeout(resolve, 200));
+        if (!recordingCancelled.current) {
+          setCameraEnabled(true);
+          ready = await waitForCameraStart(2, 8000);
+        }
+      }
       logVideoDiagnostic('recording preparation completed camera wait', { ready });
       return ready ? ('ready' as const) : ('error' as const);
     })()
