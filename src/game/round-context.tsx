@@ -416,9 +416,11 @@ export function RoundProvider({ children }: PropsWithChildren) {
       hasPendingStart: !!startingPromise.current,
     });
     if (segmentStoppingPromise.current) return segmentStoppingPromise.current;
+    let pausedActiveSegment = false;
     segmentStoppingPromise.current = (async () => {
       await startingPromise.current;
       if (recordingCancelled.current || !recordingActive.current) return null;
+      pausedActiveSegment = true;
       return captureActiveSegment();
     })()
       .catch((error) => {
@@ -429,7 +431,7 @@ export function RoundProvider({ children }: PropsWithChildren) {
       .then(() => undefined)
       .finally(() => {
         segmentStoppingPromise.current = null;
-        suspendCameraSession();
+        if (pausedActiveSegment) suspendCameraSession();
       });
     return segmentStoppingPromise.current;
   }, [captureActiveSegment, latchCaptureIssue, suspendCameraSession]);
