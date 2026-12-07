@@ -1,6 +1,6 @@
 import NetInfo from '@react-native-community/netinfo';
 import Constants from 'expo-constants';
-import { fetchProducts, getAvailablePurchases, type Product, type Purchase, useIAP } from 'expo-iap';
+import { ErrorCode, fetchProducts, getAvailablePurchases, type Product, type Purchase, useIAP } from 'expo-iap';
 import { type PropsWithChildren, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
@@ -88,6 +88,8 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
   const [ownedProducts, setOwnedProducts] = useState<OwnedProduct[]>([]);
   const [ownedDeckIds, setOwnedDeckIds] = useState<Set<string>>(new Set());
   const [operationStates, setOperationStates] = useState<Map<string, CommerceProductState>>(new Map());
+  const [activePurchase, setActivePurchase] = useState<ActivePurchase | null>(null);
+  const [purchaseErrors, setPurchaseErrors] = useState<Map<string, string>>(new Map());
   const [restoreState, setRestoreState] = useState<CommerceRestoreState>({ status: 'idle' });
   const [testingState, setTestingState] = useState<CommerceTestingState>({ status: 'idle' });
   const [serviceState, setServiceState] = useState<CommerceConnectionState>('loading');
@@ -131,6 +133,22 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     setOperationStates((current) => {
       const next = new Map(current);
       if (state) next.set(key, state);
+      else next.delete(key);
+      return next;
+    });
+  }, []);
+
+  const clearActivePurchase = useCallback((operationId?: string) => {
+    if (!activePurchaseRef.current || (operationId && activePurchaseRef.current.operationId !== operationId)) return;
+    activePurchaseRef.current = null;
+    setActivePurchase(null);
+  }, []);
+
+  const setPurchaseError = useCallback((target: { kind: string; id: string }, error?: unknown) => {
+    const key = `${target.kind}:${target.id}`;
+    setPurchaseErrors((current) => {
+      const next = new Map(current);
+      if (error && !isPurchaseCancellation(error)) next.set(key, 'The store could not start your purchase. Please try again.');
       else next.delete(key);
       return next;
     });
@@ -308,9 +326,12 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         operationId: active?.operationId ?? null,
         productId: error.productId ?? active?.productId ?? null,
       }, 'warn');
-      if (target) setTargetState(target);
+      if (target) {
+        setTargetState(target);
+        setPurchaseError(target, error);
+      }
       if (!error.productId || active?.productId === error.productId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(active?.operationId);
       }
     },
     onError: (error) => {
@@ -421,7 +442,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         });
       }
       if (activePurchaseRef.current?.operationId === active?.operationId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(active?.operationId);
       }
       return;
     }
@@ -431,10 +452,6 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         operationId: active?.operationId ?? null,
         productId: purchase.productId,
       });
-      if (target) setTargetState(target);
-      if (activePurchaseRef.current?.operationId === active?.operationId) {
-        activePurchaseRef.current = null;
-      }
       return;
     }
     if (purchase.purchaseState === 'pending') {
@@ -444,7 +461,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         productId: purchase.productId,
       });
       if (activePurchaseRef.current?.operationId === active?.operationId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(active?.operationId);
       }
       return;
     }
@@ -462,7 +479,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         });
       }
       if (activePurchaseRef.current?.operationId === active?.operationId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(active?.operationId);
       }
       return;
     }
@@ -514,7 +531,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       if (target) setTargetState(target);
       setServiceState('ready');
       if (activePurchaseRef.current?.operationId === active?.operationId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(active?.operationId);
       }
       logCommerceDiagnostic('purchase-completed', {
         elapsedMs: active ? Date.now() - active.startedAt : null,
@@ -524,7 +541,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     } catch (error) {
       processedTransactions.current.delete(transactionKey);
       if (activePurchaseRef.current?.operationId === active?.operationId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(active?.operationId);
       }
       logCommerceDiagnostic('purchase-processing-failed', {
         elapsedMs: active ? Date.now() - active.startedAt : null,
@@ -545,7 +562,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         });
       }
     }
-  }, [apiBaseUrl, catalog, finishTransaction, identity, persistEntitlements, prepareEntitledDecks, setTargetState, storePlatform, storeProducts]);
+  }, [apiBaseUrl, catalog, clearActivePurchase, finishTransaction, identity, persistEntitlements, prepareEntitledDecks, setTargetState, storePlatform, storeProducts]);
   useEffect(() => {
     processPurchaseRef.current = processPurchase;
   }, [processPurchase]);
@@ -654,14 +671,20 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       return entitledCommerceState(direct ? 'purchase' : 'bundle', [target.installationStatus]);
     }
     const productId = targetProductId(target);
-    return unownedCommerceState({
+    const availableState = unownedCommerceState({
       configured: Boolean(productId && storePlatform && apiBaseUrl),
       networkOffline,
       serviceState,
       storeState: !connected && storeProductRequestState === 'complete' ? 'error' : storeProductRequestState,
       localizedPrice: productId ? prices.get(productId) : undefined,
     });
-  }, [apiBaseUrl, catalog, connected, operationStates, ownedDeckIds, ownedProducts, prices, networkOffline, serviceState, storePlatform, storeProductRequestState, targetProductId]);
+    if (availableState.status !== 'available') return availableState;
+    return {
+      ...availableState,
+      blocked: Boolean(activePurchase),
+      errorMessage: purchaseErrors.get(`${target.kind}:${target.id}`),
+    };
+  }, [activePurchase, apiBaseUrl, catalog, connected, operationStates, ownedDeckIds, ownedProducts, prices, purchaseErrors, networkOffline, serviceState, storePlatform, storeProductRequestState, targetProductId]);
 
   const getBundleOffer = useCallback((bundleId: string) => {
     const bundle = catalog.getBundleById(bundleId);
@@ -696,6 +719,8 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       target: { kind: target.kind, id: target.id },
     };
     activePurchaseRef.current = operation;
+    setActivePurchase(operation);
+    setPurchaseError(target);
     logCommerceDiagnostic('store.request-started', {
       connected,
       operationId: operation.operationId,
@@ -737,11 +762,12 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         productId,
       }, 'warn');
       if (activePurchaseRef.current?.operationId === operation.operationId) {
-        activePurchaseRef.current = null;
+        clearActivePurchase(operation.operationId);
+        setTargetState(target);
+        setPurchaseError(target, error);
       }
-      setTargetState(target);
     }
-  }, [connected, getProductState, identity, prices, requestPurchase, setTargetState, storePlatform, targetProductId]);
+  }, [clearActivePurchase, connected, getProductState, identity, prices, requestPurchase, setPurchaseError, setTargetState, storePlatform, targetProductId]);
 
   const restorePurchases = useCallback(async () => {
     if (restoreInFlight.current) return;
@@ -989,6 +1015,11 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
 
 function createCommerceOperationId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function isPurchaseCancellation(error: unknown) {
+  return typeof error === 'object' && error !== null && 'code' in error
+    && error.code === ErrorCode.UserCancelled;
 }
 
 function purchaseFailureMessage(error: unknown) {

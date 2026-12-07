@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  ActivityIndicator,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -47,6 +48,9 @@ export function CommercePurchaseCard({
   target,
 }: CommercePurchaseCardProps) {
   const presentation = commercePresentation(state, target);
+  const processing = state.status === 'purchasing'
+    || state.status === 'verifying'
+    || state.status === 'preparing';
   const defaultPurchaseLabel = purchaseLabel ?? `BUY ${target.kind.toUpperCase()}`;
   const currentPurchaseLabel =
     presentation.action === 'purchase'
@@ -79,16 +83,21 @@ export function CommercePurchaseCard({
           ? 'PLAY DECK'
           : 'VIEW BUNDLE'
         : presentation.buttonLabel
+      : state.status === 'pending'
+        ? presentation.buttonLabel
       : presentation.action === 'retry' || state.status === 'unavailable'
         ? presentation.buttonLabel
-        : presentation.action === 'purchase' && currentPurchaseLabel
-          ? currentPurchaseLabel
+        : state.status === 'available'
+          ? purchaseLabel ?? presentation.buttonLabel
           : stablePurchaseLabel;
-  const accessibilityLabel = showTargetTitle
+  const accessibilityLabel = processing
+    ? `Processing purchase, ${target.title}`
+    : showTargetTitle
     ? `${buttonLabel}, ${target.title}`
     : buttonLabel;
-  const showWarningCopy = presentation.tone === 'warning';
-  const showPurchaseOffer = presentation.action === 'purchase' && Boolean(comparisonPrice && purchaseHint);
+  const showWarningCopy = presentation.tone === 'warning' || (state.status === 'available' && Boolean(state.errorMessage));
+  const showPurchaseHint = (state.status === 'available' || processing) && Boolean(comparisonPrice && purchaseHint);
+  const showPurchaseOffer = state.status === 'available' && showPurchaseHint;
   const priceSuffix = showPurchaseOffer && state.status === 'available'
     ? state.localizedPrice
     : null;
@@ -112,7 +121,7 @@ export function CommercePurchaseCard({
           </Text>
         </View>
       )}
-      {showPurchaseOffer && (
+      {showPurchaseHint && (
         <Text style={[styles.purchaseHint, purchaseHintColor === 'blue' && styles.bluePurchaseHint]}>
           {purchaseHint}
         </Text>
@@ -126,13 +135,15 @@ export function CommercePurchaseCard({
         style={({ pressed }) => [
           styles.button,
           showTargetTitle && styles.buttonWithTargetTitle,
-          styles[`${presentation.tone}Button`],
+          styles[`${processing ? 'primary' : presentation.tone}Button`],
           presentation.tone === 'primary' && primaryColor === 'blue' && styles.bluePrimaryButton,
-          disabled && styles.disabledButton,
+          disabled && !(state.status === 'available' && state.blocked) && styles.disabledButton,
           pressed && !disabled && styles.pressed,
         ]}
       >
-        {priceSuffix ? (
+        {processing ? (
+          <ActivityIndicator testID="purchase-spinner" color={colors.white} size="small" />
+        ) : priceSuffix ? (
           <View style={styles.offerButtonContent}>
             <Text style={styles.buttonText}>{visibleButtonLabel}</Text>
             <View style={styles.offerPrices}>
@@ -143,7 +154,7 @@ export function CommercePurchaseCard({
         ) : (
           <Text style={styles.buttonText}>{buttonLabel}</Text>
         )}
-        {showTargetTitle && (
+        {showTargetTitle && !processing && (
           <Text numberOfLines={1} style={styles.targetTitle}>
             {target.title}
           </Text>

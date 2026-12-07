@@ -12,7 +12,7 @@ export type CommerceProductState =
   | { status: 'loading' }
   | { status: 'unavailable'; reason: 'not_configured' | 'product_unavailable' | 'store_unavailable' | 'service_unavailable' }
   | { status: 'offline' }
-  | { status: 'available'; localizedPrice: string }
+  | { status: 'available'; localizedPrice: string; blocked?: boolean; errorMessage?: string }
   | { status: 'purchasing'; localizedPrice: string; waitingForStore?: boolean }
   | { status: 'pending' }
   | { status: 'verifying' }
@@ -110,11 +110,11 @@ export function commercePresentation(
       };
     case 'available':
       return {
-        action: 'purchase',
+        action: state.blocked ? 'none' : 'purchase',
         busy: false,
         buttonLabel: `BUY • ${state.localizedPrice}`,
-        copy: 'The App Store will confirm the purchase and final localized price.',
-        title: `Purchase ${target.title}`,
+        copy: state.errorMessage ?? 'The App Store will confirm the purchase and final localized price.',
+        title: state.errorMessage ? 'Purchase could not start' : `Purchase ${target.title}`,
         tone: 'primary',
       };
     case 'purchasing':
