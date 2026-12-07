@@ -843,6 +843,14 @@ export function RoundProvider({ children }: PropsWithChildren) {
     return preparedVideo;
   }, [currentVideo]);
 
+  const resetRound = useCallback(() => {
+    roundDeckRef.current = null;
+    setRoundDeck(null);
+    setIsRecording(false);
+    setCaptureIssue(null);
+    dispatch({ type: 'RESET' });
+  }, [dispatch]);
+
   const value = useMemo<RoundContextValue>(
     () => ({
       round,
@@ -1027,13 +1035,7 @@ export function RoundProvider({ children }: PropsWithChildren) {
         }
         dispatch({ type: 'RESUME', now: Date.now(), replenishedCardOrder });
       },
-      resetRound: () => {
-        roundDeckRef.current = null;
-        setRoundDeck(null);
-        setIsRecording(false);
-        setCaptureIssue(null);
-        dispatch({ type: 'RESET' });
-      },
+      resetRound,
     }),
     [
       cancelRecording,
@@ -1051,6 +1053,7 @@ export function RoundProvider({ children }: PropsWithChildren) {
       pauseRecording,
       recordOverlayEvent,
       recordingCompleteness,
+      resetRound,
       rememberCard,
       resumeRecording,
       retryCapture,

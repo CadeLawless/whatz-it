@@ -641,7 +641,7 @@ function ActiveRoundVideoPlayer({
 
   const getDraggedProgressTime = (event: GestureResponderEvent) => {
     if (duration <= 0 || progressWidth <= 0) return null;
-    const movement = getScrubAxisPosition(event) - scrubStartAxisRef.current;
+    const movement = getScrubAxisPosition(event, portrait) - scrubStartAxisRef.current;
     scrubMovementRef.current = Math.max(scrubMovementRef.current, Math.abs(movement));
     return clampTime(
       scrubStartTimeRef.current + (movement / progressWidth) * duration,
@@ -663,8 +663,10 @@ function ActiveRoundVideoPlayer({
     clearScrubCompletion();
     setControlsVisible(true);
     wasPlayingBeforeScrubRef.current = pendingResume ?? player.playing;
-    scrubStartAxisRef.current = getScrubAxisPosition(event);
-    scrubStartTimeRef.current = clampTime(player.currentTime, duration);
+    scrubStartAxisRef.current = getScrubAxisPosition(event, portrait);
+    scrubStartTimeRef.current = portrait
+      ? (getTappedProgressTime(event) ?? clampTime(player.currentTime, duration))
+      : clampTime(player.currentTime, duration);
     scrubLatestTimeRef.current = scrubStartTimeRef.current;
     scrubMovementRef.current = 0;
     scrubLastPreviewAtRef.current = 0;
@@ -675,6 +677,7 @@ function ActiveRoundVideoPlayer({
     setPlayerSeekTolerance(player, 0.1);
     pauseAudioPlayer(separateAudio);
     setCurrentTime(scrubStartTimeRef.current);
+    previousVideoTime.current = scrubStartTimeRef.current;
     logVideoDiagnostic('scrub started', {
       axis: scrubStartAxisRef.current,
       startTime: scrubStartTimeRef.current,
@@ -967,8 +970,8 @@ function setPlayerScrubbingMode(player: VideoPlayer, enabled: boolean) {
   player.scrubbingModeOptions = { scrubbingModeEnabled: enabled };
 }
 
-function getScrubAxisPosition(event: GestureResponderEvent) {
-  return Platform.OS === 'web' ? event.nativeEvent.pageX : event.nativeEvent.pageY;
+function getScrubAxisPosition(event: GestureResponderEvent, portrait: boolean) {
+  return Platform.OS === 'web' || portrait ? event.nativeEvent.pageX : event.nativeEvent.pageY;
 }
 
 function clampTime(time: number, duration: number) {
