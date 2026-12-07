@@ -1,8 +1,5 @@
-import Constants from 'expo-constants';
-import { File, Paths } from 'expo-file-system';
 import { Image, type ImageRef } from 'expo-image';
 import * as Linking from 'expo-linking';
-import * as MailComposer from 'expo-mail-composer';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -27,16 +24,8 @@ import Animated, {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 
-import {
-  configuredCatalogManifestUrl,
-  configuredCatalogSource,
-} from '@/catalog/catalog-feature';
 import { useCatalog } from '@/catalog/catalog-provider';
-import { catalogRolloutSelectedDetails } from '@/catalog/catalog-rollout-observability';
-import {
-  buildCatalogSupportDiagnosticsText,
-  buildCatalogSupportFallbackEmailUrl,
-} from '@/catalog/catalog-support-diagnostics';
+import { buildSupportEmailUrl } from '@/support/support-email';
 import {
   DECK_LIBRARY_SORTS,
   DEFAULT_DECK_LIBRARY_SORT,
@@ -63,7 +52,6 @@ import {
   loadDeckPlayHistory,
   saveDeckLibrarySort,
 } from '@/storage/deck-library-preferences';
-import { buildFlightRecorderTraceText } from '@/utils/flight-recorder';
 import {
   getLoadedHomeBranding,
   HOME_BRANDING_SOURCES,
@@ -115,38 +103,6 @@ export default function DeckLibraryScreen() {
   const reduceMotion = useReducedMotion();
   const catalogState = useCatalog();
   const { catalog } = catalogState;
-  const supportDiagnosticsText = useMemo(() => {
-    const manifestUrl = releaseCapabilities.catalogUpdates
-      ? configuredCatalogManifestUrl()
-      : null;
-    const rollout = catalogRolloutSelectedDetails(
-      configuredCatalogSource(),
-      manifestUrl,
-      catalog.revision,
-      catalog.schemaVersion,
-    );
-    const syncStatus = catalogState.status === 'ready'
-      ? catalogState.syncStatus
-      : catalogState.status;
-    const syncError = catalogState.status === 'ready'
-      ? catalogState.syncError
-      : catalogState.status === 'error'
-        ? catalogState.error
-        : undefined;
-    const syncErrorCode = syncError && 'code' in syncError
-      ? String(syncError.code)
-      : syncError
-        ? 'unexpected_error'
-        : undefined;
-    return buildCatalogSupportDiagnosticsText({
-      appVersion: Constants.expoConfig?.version ?? 'unknown',
-      catalog,
-      platform: Platform.OS,
-      rolloutCohort: rollout.cohort,
-      syncStatus,
-      ...(syncErrorCode ? { syncErrorCode } : {}),
-    });
-  }, [catalog, catalogState]);
   const { height: windowHeight, width } = useWindowDimensions();
   const safeAreaInsets = useSafeAreaInsets();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -204,6 +160,7 @@ export default function DeckLibraryScreen() {
   const [externalLinkError, setExternalLinkError] = useState<{
     title: string;
     message: string;
+    selectable?: boolean;
   } | null>(null);
   const [restorePurchasesNotice, setRestorePurchasesNotice] =
     useState<RestorePurchasesNotice | null>(null);
@@ -603,54 +560,22 @@ export default function DeckLibraryScreen() {
     }
   };
 
-  const openExternalLink = useCallback((url: string, errorMessage: string) => {
+  const openExternalLink = useCallback((url: string, errorMessage: string, selectable = false) => {
     void Linking.openURL(url).catch(() => {
       setExternalLinkError({
         title: 'Could not open link',
         message: errorMessage,
+        selectable,
       });
     });
   }, [setExternalLinkError]);
   const handleContactSupport = useCallback(() => {
-    void (async () => {
-      try {
-        if (Platform.OS !== 'web' && await MailComposer.isAvailableAsync()) {
-          const diagnosticsFile = new File(
-            Paths.cache,
-            'whatz-it-support-diagnostics.txt',
-          );
-          diagnosticsFile.create({ intermediates: true, overwrite: true });
-          diagnosticsFile.write([
-            supportDiagnosticsText,
-            '',
-            'Recent commerce timeline (no credentials or signed transactions)',
-            buildFlightRecorderTraceText('commerce.'),
-            '',
-            'Recent app lifecycle timeline',
-            buildFlightRecorderTraceText('lifecycle.', 20),
-            '',
-            'Recent SharePlay timeline (metadata only; no cards or wire payloads)',
-            buildFlightRecorderTraceText('shareplay.', 100),
-          ].join('\n'));
-
-          await MailComposer.composeAsync({
-            recipients: [SUPPORT_EMAIL],
-            subject: 'WHATZ IT? Support',
-            body: 'Please describe what happened:\n\n',
-            attachments: [diagnosticsFile.uri],
-          });
-          return;
-        }
-      } catch (error) {
-        console.warn('[Support] Could not attach diagnostics.', error);
-      }
-
-      openExternalLink(
-        buildCatalogSupportFallbackEmailUrl(SUPPORT_EMAIL),
-        `Email us directly at ${SUPPORT_EMAIL}.`,
-      );
-    })();
-  }, [openExternalLink, supportDiagnosticsText]);
+    openExternalLink(
+      buildSupportEmailUrl(SUPPORT_EMAIL),
+      `No email app could be opened. Long-press to copy our support address:\n\n${SUPPORT_EMAIL}`,
+      true,
+    );
+  }, [openExternalLink]);
   const showRestorePurchasesNotice = useCallback((notice: RestorePurchasesNotice) => {
     setRestorePurchasesNotice(notice);
   }, []);
@@ -1333,6 +1258,7 @@ export default function DeckLibraryScreen() {
         cancelLabel={null}
         confirmLabel="OK"
         message={externalLinkError?.message ?? ''}
+        messageSelectable={externalLinkError?.selectable ?? false}
         onCancel={() => setExternalLinkError(null)}
         onConfirm={() => setExternalLinkError(null)}
         title={externalLinkError?.title ?? ''}
