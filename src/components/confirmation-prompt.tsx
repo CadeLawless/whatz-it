@@ -9,6 +9,7 @@ type ConfirmationPromptProps = {
   visible: boolean;
   title: string;
   message: string;
+  messageSelectable?: boolean;
   cancelLabel?: string | null;
   confirmLabel: string;
   busyLabel?: string;
@@ -26,6 +27,7 @@ export function ConfirmationPrompt({
   visible,
   title,
   message,
+  messageSelectable = false,
   cancelLabel = 'CANCEL',
   confirmLabel,
   busyLabel = 'WORKING...',
@@ -51,7 +53,7 @@ export function ConfirmationPrompt({
         <Text accessibilityRole="header" style={styles.title}>
           {title}
         </Text>
-        <Text style={styles.message}>{message}</Text>
+        <Text selectable={messageSelectable} style={styles.message}>{message}</Text>
         <View style={styles.actions}>
           {cancelLabel && (
             <Pressable

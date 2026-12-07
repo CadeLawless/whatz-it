@@ -1127,6 +1127,12 @@ versions are retained in the in-memory catalog snapshot specifically so
 last-known-good diagnostics remain accurate. If the native mail composer is
 unavailable, Contact falls back to a clean email without diagnostics.
 
+Implementation note (2026-12-07): Contact now opens a `mailto:` link so the
+device's configured email handler can compose the support message on every
+platform. The recipient, subject, and description prompt are prefilled; no
+diagnostics are attached. If no email handler opens, the app displays a
+selectable support address that the user can copy.
+
 Release-baseline decision note (2026-08-25): production starter-deck refreshes
 should run as a release-preparation job that fetches and verifies the active
 production manifest, writes the generated TypeScript catalog and
