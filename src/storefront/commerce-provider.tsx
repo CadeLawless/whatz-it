@@ -63,7 +63,7 @@ export function useCommerceProduct(target: CommerceTarget) {
 
   return {
     purchase:
-      adapter.purchase && state.status === 'available'
+      adapter.purchase && state.status === 'available' && !state.blocked
         ? () => adapter.purchase?.(target)
         : undefined,
     retry:

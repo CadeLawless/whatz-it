@@ -51,3 +51,17 @@ _Avoid_: Current build catalog
 **Bundled Catalog Baseline**:
 The verified catalog snapshot committed to the app repository and embedded as the offline fallback in the next app binary.
 _Avoid_: Current build baseline, published catalog
+
+## Commerce
+
+**Confirmed Purchase**:
+A store transaction verified by WHATZ IT?'s purchase service and recorded as an entitlement. The purchased content may still need to be downloaded.
+_Avoid_: Ready to play
+
+**Pending Approval**:
+A purchase request awaiting approval outside the app before the store completes the transaction. It does not yet grant an entitlement.
+_Avoid_: Completed purchase
+
+**Ready-to-Play Content**:
+Entitled deck content installed on the device and available for offline play.
+_Avoid_: Confirmed purchase
