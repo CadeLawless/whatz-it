@@ -15,6 +15,7 @@ export type CommerceEntitlements = {
   installationId: string;
   products: { productId: string; kind: 'deck' | 'bundle'; targetId: string }[];
   deckIds: string[];
+  allAccess?: boolean;
   verifiedAt: string;
 };
 

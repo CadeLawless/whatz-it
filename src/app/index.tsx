@@ -56,7 +56,7 @@ import {
 import { useRound } from '@/game/round-context';
 import { usePortraitScreen } from '@/hooks/use-portrait-screen';
 import { platformReleaseCapabilities } from '@/release/platform-release';
-import { deleteSavedRound, loadRoundHistory, subscribeToRoundHistory, type SavedRound } from '@/storage/round-history';
+import { deleteSavedRound, loadRoundHistory, MAX_SAVED_ROUNDS, subscribeToRoundHistory, type SavedRound } from '@/storage/round-history';
 import { colors } from '@/theme';
 import {
   loadDeckLibrarySort,
@@ -790,7 +790,7 @@ export default function DeckLibraryScreen() {
       )}
       {savedRounds.length === 0 ? (
         historyLoaded && !isVideoFinalizing && !historyError && (
-          <Text style={styles.emptyVideos}>Every round appears here, with or without a video.</Text>
+          <Text style={styles.emptyVideos}>Your {MAX_SAVED_ROUNDS} most recent rounds appear here, with or without a video.</Text>
         )
       ) : (
         <View style={[styles.videoGrid, { columnGap, rowGap: columnGap }]}>
