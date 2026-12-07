@@ -36,6 +36,7 @@ import {
   type CommerceTarget,
 } from './commerce-state';
 import { installEntitledDeck } from './entitled-deck-installer';
+import { APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID } from './lifetime-access';
 import {
   EntitledDeckPreparationError,
   EntitledDeckPreparationQueue,
@@ -87,6 +88,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
   const [identity, setIdentity] = useState<InstallationIdentity | null>(null);
   const [ownedProducts, setOwnedProducts] = useState<OwnedProduct[]>([]);
   const [ownedDeckIds, setOwnedDeckIds] = useState<Set<string>>(new Set());
+  const [ownsAllAccess, setOwnsAllAccess] = useState(false);
   const [operationStates, setOperationStates] = useState<Map<string, CommerceProductState>>(new Map());
   const [restoreState, setRestoreState] = useState<CommerceRestoreState>({ status: 'idle' });
   const [testingState, setTestingState] = useState<CommerceTestingState>({ status: 'idle' });
@@ -98,6 +100,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
   const processedTransactions = useRef(new Set<string>());
   const failedPurchases = useRef(new Map<string, Purchase>());
   const restoreInFlight = useRef(false);
+  const lifetimeRefreshInFlight = useRef(false);
   const connectionRefreshRef = useRef<Promise<boolean> | null>(null);
   const storeProductRefreshRef = useRef<{ fingerprint: string; request: Promise<void> } | null>(null);
   const storeRequestGeneration = useRef(0);
@@ -188,6 +191,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     });
     setOwnedProducts(entitlements.products);
     setOwnedDeckIds(new Set(entitlements.deckIds));
+    setOwnsAllAccess(entitlements.allAccess === true);
     return database;
   }, []);
 
@@ -406,6 +410,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       ? currentActive
       : null;
     const target = storeProducts.get(purchase.productId) ?? active?.target;
+    if (!target && purchase.productId !== APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID) return;
     if (!apiBaseUrl || !identity || !storePlatform) {
       logCommerceDiagnostic('purchase-processing-missing-prerequisite', {
         apiConfigured: Boolean(apiBaseUrl),
@@ -550,6 +555,42 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     processPurchaseRef.current = processPurchase;
   }, [processPurchase]);
 
+  const refreshAppleLifetimeAccess = useCallback(async () => {
+    if (storePlatform !== 'apple' || !apiBaseUrl || !identity || !connected
+        || lifetimeRefreshInFlight.current || restoreInFlight.current) return;
+    lifetimeRefreshInFlight.current = true;
+    try {
+      await connectionRefreshRef.current;
+      const purchases = await getAvailablePurchases({
+        alsoPublishToEventListenerIOS: false,
+        onlyIncludeActiveItemsIOS: true,
+      });
+      const offer = purchases.find((purchase) =>
+        purchase.productId === APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID
+        && purchase.purchaseState === 'purchased'
+        && Boolean(purchase.purchaseToken));
+      if (!offer?.purchaseToken) return;
+      const entitlements = await verifyApplePurchase(apiBaseUrl, identity, offer.purchaseToken, 'restore');
+      await persistEntitlements(entitlements);
+      await prepareEntitledDecks(entitlements, identity);
+      processedTransactions.current.add(offer.transactionId ?? offer.id);
+    } catch (error) {
+      logCommerceDiagnostic('lifetime-access-refresh-failed', {
+        error: describeCommerceError(error),
+      }, 'warn');
+    } finally {
+      lifetimeRefreshInFlight.current = false;
+    }
+  }, [apiBaseUrl, connected, identity, persistEntitlements, prepareEntitledDecks, storePlatform]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) void refreshAppleLifetimeAccess();
+    });
+    return () => { cancelled = true; };
+  }, [refreshAppleLifetimeAccess]);
+
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -593,10 +634,11 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       if (state === 'active') {
         void refreshCommerceConnection();
         void refreshStoreProducts();
+        void refreshAppleLifetimeAccess();
       }
     });
     return () => subscription.remove();
-  }, [refreshCommerceConnection, refreshStoreProducts]);
+  }, [refreshAppleLifetimeAccess, refreshCommerceConnection, refreshStoreProducts]);
 
   useEffect(() => {
     if (!connected || !storePlatform || storeProducts.size === 0) return;
@@ -635,6 +677,12 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     if (target.access === 'free') return { status: 'owned', source: 'included' };
     const activeOperation = operationStates.get(`${target.kind}:${target.id}`);
     if (activeOperation) return activeOperation;
+    if (ownsAllAccess) {
+      const statuses = target.kind === 'bundle'
+        ? catalog.getBundleById(target.id)?.decks.map((deck) => deck.installationStatus) ?? []
+        : [target.installationStatus];
+      return entitledCommerceState('all_access', statuses);
+    }
     if (target.kind === 'bundle') {
       const bundle = catalog.getBundleById(target.id);
       if (
@@ -661,7 +709,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       storeState: !connected && storeProductRequestState === 'complete' ? 'error' : storeProductRequestState,
       localizedPrice: productId ? prices.get(productId) : undefined,
     });
-  }, [apiBaseUrl, catalog, connected, operationStates, ownedDeckIds, ownedProducts, prices, networkOffline, serviceState, storePlatform, storeProductRequestState, targetProductId]);
+  }, [apiBaseUrl, catalog, connected, operationStates, ownedDeckIds, ownedProducts, ownsAllAccess, prices, networkOffline, serviceState, storePlatform, storeProductRequestState, targetProductId]);
 
   const getBundleOffer = useCallback((bundleId: string) => {
     const bundle = catalog.getBundleById(bundleId);
@@ -787,7 +835,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       const result = storePlatform === 'apple'
         ? await reconcileApplePurchases({
             purchases,
-            knownProductIds: new Set(storeProducts.keys()),
+            knownProductIds: new Set([...storeProducts.keys(), APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID]),
             verify: (signedTransaction) =>
               verifyApplePurchase(apiBaseUrl, identity, signedTransaction, 'restore'),
             finish: (purchase) => finishTransaction({ purchase, isConsumable: false }),
@@ -815,19 +863,21 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         if (
           purchase.purchaseState === 'purchased'
           && purchase.purchaseToken
-          && storeProducts.has(purchase.productId)
+          && (storeProducts.has(purchase.productId)
+            || (storePlatform === 'apple'
+              && purchase.productId === APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID))
         ) {
           processedTransactions.current.add(purchase.transactionId ?? purchase.id);
         }
       }
       const newlyRestoredProductCount = result.entitlements.products.filter(
         (product) => !ownedBeforeRestore.has(product.productId),
-      ).length;
+      ).length + (result.entitlements.allAccess && !ownsAllAccess ? 1 : 0);
       setServiceState('ready');
       setRestoreState({
         status: 'success',
         newlyRestoredProductCount,
-        restoredProductCount: result.entitlements.products.length,
+        restoredProductCount: result.entitlements.products.length + (result.entitlements.allAccess ? 1 : 0),
       });
       logCommerceDiagnostic('restore.completed', {
         elapsedMs: Date.now() - startedAt,
@@ -857,6 +907,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     finishTransaction,
     identity,
     ownedProducts,
+    ownsAllAccess,
     persistEntitlements,
     prepareEntitledDecks,
     restoreStorePurchases,

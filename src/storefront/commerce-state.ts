@@ -18,7 +18,7 @@ export type CommerceProductState =
   | { status: 'verifying' }
   | { status: 'preparing'; progress?: number }
   | { status: 'retry'; message?: string }
-  | { status: 'owned'; source: 'purchase' | 'bundle' | 'included' };
+  | { status: 'owned'; source: 'purchase' | 'bundle' | 'included' | 'all_access' };
 
 export type CommerceAction = 'none' | 'purchase' | 'retry';
 
@@ -178,6 +178,8 @@ export function commercePresentation(
         buttonLabel:
           state.source === 'included'
             ? 'IN MY DECKS'
+            : state.source === 'all_access'
+              ? 'ALL DECKS UNLOCKED'
             : state.source === 'bundle'
               ? 'OWNED IN A BUNDLE'
               : 'OWNED',
