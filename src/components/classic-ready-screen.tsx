@@ -139,6 +139,17 @@ export default function ClassicReadyScreen() {
   );
   const handleCountdownExpire = useCallback(() => {
     if (launched.current || !mounted.current || leaving.current || AppState.currentState !== 'active') return;
+    if (recordingPreparation === 'ready' && !isRecording) {
+      warnRoundDiagnostic('gameplay blocked because recording stopped',
+        new Error('Recording was requested but is inactive at round start'));
+      operation.current += 1;
+      introStarted.current = false;
+      setCountdownEndsAt(null);
+      setIntroComplete(false);
+      setRecordingPreparation('error');
+      void cancelRecording();
+      return;
+    }
     launched.current = true;
     void playSound('round-start');
     logRoundDiagnostic('ready countdown expired; playing round start cue and navigating to game', {
@@ -146,7 +157,7 @@ export default function ClassicReadyScreen() {
       now: Date.now(),
     });
     router.replace('/game' as Href);
-  }, [countdownEndsAt, playSound, router]);
+  }, [cancelRecording, countdownEndsAt, isRecording, playSound, recordingPreparation, router]);
   const count = useRoundTimer({
     endsAt: countdownEndsAt,
     active: focused && appActive && introComplete && !isLeaving,
@@ -173,6 +184,24 @@ export default function ClassicReadyScreen() {
     const timeout = setTimeout(beginCountdown, remaining);
     return () => clearTimeout(timeout);
   }, [focused, appActive, beginCountdown, introComplete, introEndsAt, isLeaving]);
+
+  useEffect(() => {
+    if (!focused || !appActive || isLeaving || recordingPreparation !== 'ready' ||
+        (introEndsAt === null && countdownEndsAt === null) || isRecording) return;
+    warnRoundDiagnostic('recording stopped during ready countdown',
+      new Error('Round recording became inactive before gameplay'));
+    const timeout = setTimeout(() => {
+      operation.current += 1;
+      introStarted.current = false;
+      setIntroEndsAt(null);
+      setCountdownEndsAt(null);
+      setIntroComplete(false);
+      setRecordingPreparation('error');
+      void cancelRecording();
+    }, 0);
+    return () => clearTimeout(timeout);
+  }, [appActive, cancelRecording, countdownEndsAt, focused, introEndsAt,
+    isLeaving, isRecording, recordingPreparation]);
 
   useEffect(() => {
     let previousState = AppState.currentState;
@@ -320,30 +349,31 @@ export default function ClassicReadyScreen() {
         logRoundDiagnostic('get-ready overlay attached to recording');
 
       }
-      // Arm once after the recorder changes Android's shared audio mode.
-      // Readiness/status changes must not re-prepare a running countdown.
-      const rearmed = await prepareForRound();
-      if (!isCurrent()) return;
-      setSoundsPrepared(rearmed);
-      setSoundPreparationFailed(!rearmed);
-      logRoundDiagnostic('round audio rearmed after recording start', { rearmed });
+      const introDeadline = Date.now() + GET_READY_SOUND_MS;
+      setIntroEndsAt(introDeadline);
       void triggerRoundHaptic('get-ready', { cameraActive: started });
-      const played = await playSound('get-ready', isCurrent);
-      logRoundDiagnostic('get-ready playback request completed', {
-        mounted: mounted.current,
-        played,
+      // Audio session activation and native seeks can remain pending after
+      // recording starts. Neither may delay the gameplay countdown.
+      void prepareForRound().then(async (rearmed) => {
+        if (!isCurrent()) return;
+        setSoundsPrepared(rearmed);
+        setSoundPreparationFailed(!rearmed);
+        logRoundDiagnostic('round audio rearmed after recording start', { rearmed });
+        if (Date.now() >= introDeadline) return;
+        const played = await playSound('get-ready', () => isCurrent() && Date.now() < introDeadline);
+        logRoundDiagnostic('get-ready playback request completed', {
+          mounted: mounted.current,
+          played,
+        });
+        if (!played && isCurrent()) {
+          warnRoundDiagnostic(
+            'get-ready live playback did not start; continuing round intro',
+            new Error('Player rejected playback'),
+          );
+        }
+      }).catch((error) => {
+        if (isCurrent()) warnRoundDiagnostic('round intro audio failed', error);
       });
-      if (!isCurrent()) return;
-      if (!played) {
-        // A live cue is feedback, not a prerequisite for gameplay. The cue is
-        // still attached to the exported video, so continue the intro even if
-        // the device's native playback path becomes unavailable.
-        warnRoundDiagnostic(
-          'get-ready live playback did not start; continuing round intro',
-          new Error('Player rejected playback'),
-        );
-      }
-      setIntroEndsAt(Date.now() + GET_READY_SOUND_MS);
     };
     void startIntro();
   }, [
@@ -391,6 +421,10 @@ export default function ClassicReadyScreen() {
   const handleRetryCamera = async () => {
     if (leaving.current) return;
     const currentOperation = ++operation.current;
+    introStarted.current = false;
+    setIntroEndsAt(null);
+    setCountdownEndsAt(null);
+    setIntroComplete(false);
     logRoundDiagnostic('manual camera retry requested');
     await cancelRecording();
     if (!mounted.current || leaving.current || currentOperation !== operation.current) return;
@@ -419,6 +453,10 @@ export default function ClassicReadyScreen() {
   const handlePlayWithoutVideo = async () => {
     if (leaving.current) return;
     const currentOperation = ++operation.current;
+    introStarted.current = false;
+    setIntroEndsAt(null);
+    setCountdownEndsAt(null);
+    setIntroComplete(false);
     await disableRecordingForRound();
     if (mounted.current && !leaving.current && currentOperation === operation.current) {
       setRecordingPreparation('unavailable');
