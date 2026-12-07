@@ -27,8 +27,8 @@ const bundleCatalog: PortableCatalog =
 /* DECK_MANAGER_CATALOG_START */
 {
     "schemaVersion": 5,
-    "revision": 78,
-    "updatedAt": "2026-12-07T06:35:29Z",
+    "revision": 79,
+    "updatedAt": "2026-12-07T06:59:53Z",
     "decks": [
         {
             "id": "celebrity-shuffle",
@@ -13502,8 +13502,8 @@ const bundleCatalog: PortableCatalog =
             "order": 16,
             "title": "Lift Your Voice",
             "description": "From church classics to today's worship favorites!",
-            "coverImage": "assets/images/decks/baseline/950a9ce007f57d4e6790d484d367bc43ba1379dc40ea55114ae3db2160ece889.webp",
-            "version": 6,
+            "coverImage": "assets/images/decks/baseline/e69fe3ee1b414d423db40f957f4e0d9acd09ac088bfdd2455acb753a6a66e098.webp",
+            "version": 7,
             "cardContentVersion": 3,
             "cardCount": 203,
             "featuredCards": [
@@ -13680,8 +13680,8 @@ const bundleCatalog: PortableCatalog =
             "order": 19,
             "title": "Growing Up Christian",
             "description": "The church kid experience in one deck.",
-            "coverImage": "assets/images/decks/baseline/ecb6cfc317f49863cac66dcd68557c1b54ae7b261afe1b1907823d0bea98381e.webp",
-            "version": 7,
+            "coverImage": "assets/images/decks/baseline/f99d481e66d0de19fd3738f18d5c7032f5d0c93a32c5d5b82ee96e3a470a47d2.webp",
+            "version": 8,
             "cardContentVersion": 4,
             "cardCount": 156,
             "featuredCards": [
@@ -14615,8 +14615,8 @@ const bundleCatalog: PortableCatalog =
             "order": 37,
             "title": "Christmas Music",
             "description": "All the Christmas songs stuck in your head every December!",
-            "coverImage": "assets/images/decks/baseline/d6e7c2dbae5c5207850eb932711cadc2b4f6827eb0c4ca33686e1937a01f6125.webp",
-            "version": 1,
+            "coverImage": "assets/images/decks/baseline/c013be69fd05fb16104843aa17e5ffa62d9afa17966cc6d6c272d687731a68f7.webp",
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 62,
             "featuredCards": [
@@ -14675,8 +14675,8 @@ const bundleCatalog: PortableCatalog =
             "order": 38,
             "title": "Christmas Movies",
             "description": "Guess iconic Christmas classics and the movies everyone debates whether they actually count.",
-            "coverImage": "assets/images/decks/baseline/0834b867f89a15cfe44dee9e6d48542a5df4c5514e7544960e9b936c97c1ca27.webp",
-            "version": 1,
+            "coverImage": "assets/images/decks/baseline/c97729fd1708992ebf7d722f405782e4b951d232da21f09a67155c7af83dda4e.webp",
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 57,
             "featuredCards": [
@@ -14723,8 +14723,8 @@ const bundleCatalog: PortableCatalog =
             "order": 39,
             "title": "Christmas",
             "description": "Everything about the most wonderful time of the year!",
-            "coverImage": "assets/images/decks/baseline/449779900662ae2dddf86c89e90f47577022c69c7b48015f7177a4c43d643e07.webp",
-            "version": 1,
+            "coverImage": "assets/images/decks/baseline/87a0445552a0e5db99c96ff21679609f9568e9c8a9325722076a7ad6607c394b.webp",
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 122,
             "featuredCards": [
@@ -15068,7 +15068,6 @@ const bundleCatalog: PortableCatalog =
 const deckCoverImages: Record<string, number> =
 /* DECK_MANAGER_COVERS_START */
 {
-  "assets/images/decks/baseline/0834b867f89a15cfe44dee9e6d48542a5df4c5514e7544960e9b936c97c1ca27.webp": require("../../assets/images/decks/baseline/0834b867f89a15cfe44dee9e6d48542a5df4c5514e7544960e9b936c97c1ca27.webp"),
   "assets/images/decks/baseline/10ebcc882e3dd32c678085295641bb776cd38243c3f0fe5c9b9ab455b6ae41f0.webp": require("../../assets/images/decks/baseline/10ebcc882e3dd32c678085295641bb776cd38243c3f0fe5c9b9ab455b6ae41f0.webp"),
   "assets/images/decks/baseline/215a98b84f2bca55770cb39f022d373dda076ea9e007b0203edb102d2a204997.webp": require("../../assets/images/decks/baseline/215a98b84f2bca55770cb39f022d373dda076ea9e007b0203edb102d2a204997.webp"),
   "assets/images/decks/baseline/260b4b5eb65af62f6d547973c0d7990b7af3bca713d2a3edbf88a26e452c8238.webp": require("../../assets/images/decks/baseline/260b4b5eb65af62f6d547973c0d7990b7af3bca713d2a3edbf88a26e452c8238.webp"),
@@ -15076,7 +15075,6 @@ const deckCoverImages: Record<string, number> =
   "assets/images/decks/baseline/3477ebe64b6ef8415d0cc1e5df469eca6d31077cafff7731395d08381c4cbb6b.webp": require("../../assets/images/decks/baseline/3477ebe64b6ef8415d0cc1e5df469eca6d31077cafff7731395d08381c4cbb6b.webp"),
   "assets/images/decks/baseline/3e6b2f069c9b417830adca343edea9d9c9f5fa26b2af8af7609652b5bc8981e8.webp": require("../../assets/images/decks/baseline/3e6b2f069c9b417830adca343edea9d9c9f5fa26b2af8af7609652b5bc8981e8.webp"),
   "assets/images/decks/baseline/43527d67510b77bf4580d5ebe35926aba0dcc57c5b6eff043cc6d6dd56d9ce4c.webp": require("../../assets/images/decks/baseline/43527d67510b77bf4580d5ebe35926aba0dcc57c5b6eff043cc6d6dd56d9ce4c.webp"),
-  "assets/images/decks/baseline/449779900662ae2dddf86c89e90f47577022c69c7b48015f7177a4c43d643e07.webp": require("../../assets/images/decks/baseline/449779900662ae2dddf86c89e90f47577022c69c7b48015f7177a4c43d643e07.webp"),
   "assets/images/decks/baseline/4f900c020a2bb93242b3475fe27e0480ed705d193f54bdf1e7b24f5393c4ac9c.webp": require("../../assets/images/decks/baseline/4f900c020a2bb93242b3475fe27e0480ed705d193f54bdf1e7b24f5393c4ac9c.webp"),
   "assets/images/decks/baseline/58c149a77f992ee0710983bf7f9c449c42a890a4659e98178347a057c54052c5.webp": require("../../assets/images/decks/baseline/58c149a77f992ee0710983bf7f9c449c42a890a4659e98178347a057c54052c5.webp"),
   "assets/images/decks/baseline/598cb805c9a5dd035fd21bcb4aaf187a1d89ff1c9dc6f492c0f6fc6383585d48.webp": require("../../assets/images/decks/baseline/598cb805c9a5dd035fd21bcb4aaf187a1d89ff1c9dc6f492c0f6fc6383585d48.webp"),
@@ -15087,25 +15085,27 @@ const deckCoverImages: Record<string, number> =
   "assets/images/decks/baseline/73cd49beb143e036e75873c272fc0fb9ce8c74a2d61c2990b63b91e2b27a0012.webp": require("../../assets/images/decks/baseline/73cd49beb143e036e75873c272fc0fb9ce8c74a2d61c2990b63b91e2b27a0012.webp"),
   "assets/images/decks/baseline/801f0bcc45a3e6485a98aa9d4b462e63ad8de3ea5599c91f378f5ec996604791.webp": require("../../assets/images/decks/baseline/801f0bcc45a3e6485a98aa9d4b462e63ad8de3ea5599c91f378f5ec996604791.webp"),
   "assets/images/decks/baseline/8539c37838aa6093a812a7c0f36d32aa13a3980b65300b924957ac5aa8217c1c.webp": require("../../assets/images/decks/baseline/8539c37838aa6093a812a7c0f36d32aa13a3980b65300b924957ac5aa8217c1c.webp"),
+  "assets/images/decks/baseline/87a0445552a0e5db99c96ff21679609f9568e9c8a9325722076a7ad6607c394b.webp": require("../../assets/images/decks/baseline/87a0445552a0e5db99c96ff21679609f9568e9c8a9325722076a7ad6607c394b.webp"),
   "assets/images/decks/baseline/89c808874ae09c7d307861505979ac2061cb1f61d4af80d393daf8670c965629.webp": require("../../assets/images/decks/baseline/89c808874ae09c7d307861505979ac2061cb1f61d4af80d393daf8670c965629.webp"),
   "assets/images/decks/baseline/8e9ec67baccebcd1562c3ace73c90ff6dabe7467e5d7f9e06c89f33f7620a520.webp": require("../../assets/images/decks/baseline/8e9ec67baccebcd1562c3ace73c90ff6dabe7467e5d7f9e06c89f33f7620a520.webp"),
-  "assets/images/decks/baseline/950a9ce007f57d4e6790d484d367bc43ba1379dc40ea55114ae3db2160ece889.webp": require("../../assets/images/decks/baseline/950a9ce007f57d4e6790d484d367bc43ba1379dc40ea55114ae3db2160ece889.webp"),
   "assets/images/decks/baseline/9afb8181a1cf3b0bb04a2a00efbd5dd7c131d3212db26f0c043f14d1a6fde49e.webp": require("../../assets/images/decks/baseline/9afb8181a1cf3b0bb04a2a00efbd5dd7c131d3212db26f0c043f14d1a6fde49e.webp"),
   "assets/images/decks/baseline/a2e0e4980499440b697543493c1b581030eabbc24bae813ff02c67834a09d25c.webp": require("../../assets/images/decks/baseline/a2e0e4980499440b697543493c1b581030eabbc24bae813ff02c67834a09d25c.webp"),
   "assets/images/decks/baseline/a625064f77684496ed63761d90e89970a432d7666a62a8febb4bee80144c7a6e.webp": require("../../assets/images/decks/baseline/a625064f77684496ed63761d90e89970a432d7666a62a8febb4bee80144c7a6e.webp"),
   "assets/images/decks/baseline/a91c1ae4d93d4454cf9576811e0b89843175dd5f90b44ca854708d91337a94d1.webp": require("../../assets/images/decks/baseline/a91c1ae4d93d4454cf9576811e0b89843175dd5f90b44ca854708d91337a94d1.webp"),
   "assets/images/decks/baseline/b01947704f292e52c164584a8ffa1a3b682370bd6029785926ee86902326d101.webp": require("../../assets/images/decks/baseline/b01947704f292e52c164584a8ffa1a3b682370bd6029785926ee86902326d101.webp"),
   "assets/images/decks/baseline/b21d005ca2afc120208f2b071221174800e6a3bacb709fe74b682a64496cbc1a.webp": require("../../assets/images/decks/baseline/b21d005ca2afc120208f2b071221174800e6a3bacb709fe74b682a64496cbc1a.webp"),
+  "assets/images/decks/baseline/c013be69fd05fb16104843aa17e5ffa62d9afa17966cc6d6c272d687731a68f7.webp": require("../../assets/images/decks/baseline/c013be69fd05fb16104843aa17e5ffa62d9afa17966cc6d6c272d687731a68f7.webp"),
+  "assets/images/decks/baseline/c97729fd1708992ebf7d722f405782e4b951d232da21f09a67155c7af83dda4e.webp": require("../../assets/images/decks/baseline/c97729fd1708992ebf7d722f405782e4b951d232da21f09a67155c7af83dda4e.webp"),
   "assets/images/decks/baseline/ce1169dda5d22368842fab1a82b0767e1c3fd8b14b6ec4a9ebd025363a3d530d.webp": require("../../assets/images/decks/baseline/ce1169dda5d22368842fab1a82b0767e1c3fd8b14b6ec4a9ebd025363a3d530d.webp"),
-  "assets/images/decks/baseline/d6e7c2dbae5c5207850eb932711cadc2b4f6827eb0c4ca33686e1937a01f6125.webp": require("../../assets/images/decks/baseline/d6e7c2dbae5c5207850eb932711cadc2b4f6827eb0c4ca33686e1937a01f6125.webp"),
   "assets/images/decks/baseline/d97a823912e119dfc4e0ac6043b2b798fd31c376cc8eb4075604e2d85e70226c.webp": require("../../assets/images/decks/baseline/d97a823912e119dfc4e0ac6043b2b798fd31c376cc8eb4075604e2d85e70226c.webp"),
   "assets/images/decks/baseline/da258ee14f1d0e068798b565afee968ad15973f276a5d73572d3129d3dfe1e80.webp": require("../../assets/images/decks/baseline/da258ee14f1d0e068798b565afee968ad15973f276a5d73572d3129d3dfe1e80.webp"),
   "assets/images/decks/baseline/dbedf08c6035b174fa1927afa55edfd4bd44710955f2a520a70666aa7d9390d6.webp": require("../../assets/images/decks/baseline/dbedf08c6035b174fa1927afa55edfd4bd44710955f2a520a70666aa7d9390d6.webp"),
   "assets/images/decks/baseline/e64c29e0e905e90ba205db0812119ab9896965a8482b40f456b1abf9b4f31776.webp": require("../../assets/images/decks/baseline/e64c29e0e905e90ba205db0812119ab9896965a8482b40f456b1abf9b4f31776.webp"),
+  "assets/images/decks/baseline/e69fe3ee1b414d423db40f957f4e0d9acd09ac088bfdd2455acb753a6a66e098.webp": require("../../assets/images/decks/baseline/e69fe3ee1b414d423db40f957f4e0d9acd09ac088bfdd2455acb753a6a66e098.webp"),
   "assets/images/decks/baseline/eca760c7804715f0369076179a041e2fa46aa307cff0d269aa9f7fcbf0661a1a.webp": require("../../assets/images/decks/baseline/eca760c7804715f0369076179a041e2fa46aa307cff0d269aa9f7fcbf0661a1a.webp"),
-  "assets/images/decks/baseline/ecb6cfc317f49863cac66dcd68557c1b54ae7b261afe1b1907823d0bea98381e.webp": require("../../assets/images/decks/baseline/ecb6cfc317f49863cac66dcd68557c1b54ae7b261afe1b1907823d0bea98381e.webp"),
   "assets/images/decks/baseline/ef11c88b0219f2129ddbca1119ea40fe45c49d3129746334ce370b52e07e081f.webp": require("../../assets/images/decks/baseline/ef11c88b0219f2129ddbca1119ea40fe45c49d3129746334ce370b52e07e081f.webp"),
   "assets/images/decks/baseline/f8c637bb6bc411f31dab31de118948fc7d8a42a1e64bd90d7baccb906858b485.webp": require("../../assets/images/decks/baseline/f8c637bb6bc411f31dab31de118948fc7d8a42a1e64bd90d7baccb906858b485.webp"),
+  "assets/images/decks/baseline/f99d481e66d0de19fd3738f18d5c7032f5d0c93a32c5d5b82ee96e3a470a47d2.webp": require("../../assets/images/decks/baseline/f99d481e66d0de19fd3738f18d5c7032f5d0c93a32c5d5b82ee96e3a470a47d2.webp"),
   "assets/images/decks/baseline/fa3c1b43e049506aa24597868f5bce44ae3db0a0d7078145d6b3773bc345a560.webp": require("../../assets/images/decks/baseline/fa3c1b43e049506aa24597868f5bce44ae3db0a0d7078145d6b3773bc345a560.webp"),
   "assets/images/decks/baseline/fbba3caf2280a856a7ca0fdba37b7e8e18d0197495227ca641aa037ce6b8d47e.webp": require("../../assets/images/decks/baseline/fbba3caf2280a856a7ca0fdba37b7e8e18d0197495227ca641aa037ce6b8d47e.webp"),
 }
