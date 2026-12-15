@@ -1,0 +1,3 @@
+# Use compact Google Play product IDs
+
+Google Play purchases use the permanent `wz.deck.*` and `wz.bundle.*` IDs recorded in `docs/BUNDLE_IAP_ROLLOUT.md`, including separate `owned_N` bundle tiers. The hidden promo-only all-decks product is `wz.all_access`. We chose these compact IDs to keep the same deck and bundle offers as iOS while meeting Google Play's product ID constraints; the longer Apple IDs remain unchanged. Deck Manager owns normal catalog mappings for both stores, and each store supplies its localized prices. If a future stable catalog ID would produce an overlong Google ID, the editor requires a shorter stable ID before the record is first saved.

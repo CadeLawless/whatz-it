@@ -1,0 +1,3 @@
+# Verify the hidden Google all-decks promo separately
+
+Android uses a hidden `wz.all_access` non-consumable Google Play product to grant lasting access to current and future paid decks, matching the iOS friends-and-family offer. Only a server-verified promo-code redemption grants this access; an ordinary paid purchase of that product must be rejected and refunded. The product stays outside the public catalog and Deck Manager's normal product editor. This separate verification path is necessary because the Google purchase API used for normal products does not expose whether a transaction came from a promo code, while the legacy product purchase lookup reports `purchaseType = 1` for promo redemptions.

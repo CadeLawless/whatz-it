@@ -65,3 +65,15 @@ _Avoid_: Completed purchase
 **Ready-to-Play Content**:
 Entitled deck content installed on the device and available for offline play.
 _Avoid_: Confirmed purchase
+
+**Store-Specific Ownership**:
+A confirmed purchase belongs to the Apple or Google store account that obtained it. Ownership does not automatically transfer between the two stores.
+_Avoid_: Cross-platform purchase
+
+**Bundle Ownership Tier**:
+The purchase option for a bundle based on how many of its decks the player already owns.
+_Avoid_: Bundle discount code
+
+**All-Deck Access**:
+A lasting grant to every current and future paid deck through a special redeemed offer.
+_Avoid_: Bundle purchase
