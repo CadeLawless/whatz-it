@@ -27,16 +27,16 @@ const bundleCatalog: PortableCatalog =
 /* DECK_MANAGER_CATALOG_START */
 {
     "schemaVersion": 5,
-    "revision": 79,
-    "updatedAt": "2026-12-07T06:59:53Z",
+    "revision": 80,
+    "updatedAt": "2026-12-16T00:36:33Z",
     "decks": [
         {
             "id": "celebrity-shuffle",
             "order": 1,
-            "title": "Celebrity Shuffles",
+            "title": "Celebrity Shuffle",
             "description": "Hollywood Legends, famous musicians, sports heroes, and internet superstars.",
             "coverImage": "assets/images/decks/baseline/89c808874ae09c7d307861505979ac2061cb1f61d4af80d393daf8670c965629.webp",
-            "version": 15,
+            "version": 16,
             "cardContentVersion": 5,
             "cardCount": 303,
             "featuredCards": [
