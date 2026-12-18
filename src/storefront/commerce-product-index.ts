@@ -33,18 +33,17 @@ export function commerceProductFingerprint(
   const entries: SerializedProductEntry[] = [];
   for (const deck of catalog.decks) {
     const productId = deck.storeProducts?.[platform]?.productId;
-    if (productId && deck.storeProducts?.[platform]?.status !== 'draft'
-      && deck.storeProducts?.[platform]?.status !== 'retired') {
+    if (productId && deck.storeProducts?.[platform]?.status === 'available') {
       entries.push([productId, { kind: 'deck', id: deck.id }]);
     }
   }
   for (const bundle of catalog.bundles) {
     const mapping = bundle.storeProducts?.[platform];
-    if (mapping?.productId && mapping.status !== 'draft' && mapping.status !== 'retired') {
+    if (mapping?.productId && mapping.status === 'available') {
       entries.push([mapping.productId, { kind: 'bundle', id: bundle.id }]);
     }
     for (const tier of Object.values(mapping?.ownedDeckCountProducts ?? {})) {
-      if (tier.productId && tier.status !== 'draft' && tier.status !== 'retired') {
+      if (tier.productId && tier.status === 'available') {
         entries.push([tier.productId, { kind: 'bundle', id: bundle.id }]);
       }
     }

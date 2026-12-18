@@ -35,13 +35,31 @@ describe('commerce product index', () => {
     assert.deepEqual(index.get('deck-product'), { kind: 'deck', id: 'deck-a' });
     assert.deepEqual(index.get('bundle-product'), { kind: 'bundle', id: 'bundle-a' });
   });
+
+  it('only indexes available Google products and tiers', () => {
+    const catalog = {
+      decks: [
+        { id: 'available', storeProducts: { google: { productId: 'deck-live', status: 'available' } } },
+        { id: 'draft', storeProducts: { google: { productId: 'deck-draft', status: 'draft' } } },
+      ],
+      bundles: [{ id: 'bundle', storeProducts: { google: {
+        productId: 'bundle-live', status: 'available',
+        ownedDeckCountProducts: {
+          '1': { productId: 'tier-live', status: 'available' },
+          '2': { productId: 'tier-draft', status: 'draft' },
+        },
+      } } }],
+    };
+    assert.deepEqual([...commerceProductIndexFromFingerprint(commerceProductFingerprint(catalog, 'google')).keys()],
+      ['deck-live', 'bundle-live', 'tier-live']);
+  });
 });
 
 function fixtureCatalog(installationStatus: 'not_owned' | 'installed') {
   const deck = {
     id: 'deck-a',
     installationStatus,
-    storeProducts: { apple: { productId: 'deck-product' } },
+    storeProducts: { apple: { productId: 'deck-product', status: 'available' } },
   };
   return {
     decks: [deck],
@@ -49,7 +67,7 @@ function fixtureCatalog(installationStatus: 'not_owned' | 'installed') {
       {
         id: 'bundle-a',
         decks: [deck],
-        storeProducts: { apple: { productId: 'bundle-product' } },
+        storeProducts: { apple: { productId: 'bundle-product', status: 'available' } },
       },
     ],
   };

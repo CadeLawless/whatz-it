@@ -7,6 +7,7 @@ import {
   Text,
   View,
   type ViewStyle,
+  Platform,
 } from 'react-native';
 
 import { colors, radius, spacing } from '@/theme';
@@ -47,7 +48,7 @@ export function CommercePurchaseCard({
   style,
   target,
 }: CommercePurchaseCardProps) {
-  const presentation = commercePresentation(state, target);
+  const presentation = commercePresentation(state, target, Platform.OS === 'android' ? 'Google Play' : 'App Store');
   const processing = state.status === 'purchasing'
     || state.status === 'verifying'
     || state.status === 'preparing';

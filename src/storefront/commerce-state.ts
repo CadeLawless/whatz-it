@@ -68,6 +68,7 @@ export function fallbackCommerceState(
 export function commercePresentation(
   state: CommerceProductState,
   target: CommerceTarget,
+  storeName = 'App Store',
 ): CommercePresentation {
   const item = target.kind === 'deck' ? 'deck' : 'bundle';
 
@@ -77,7 +78,7 @@ export function commercePresentation(
         action: 'none',
         busy: true,
         buttonLabel: 'CHECKING…',
-        copy: 'Checking the App Store for current availability and pricing.',
+        copy: `Checking ${storeName} for current availability and pricing.`,
         title: 'Checking availability',
         tone: 'muted',
       };
@@ -113,7 +114,7 @@ export function commercePresentation(
         action: state.blocked ? 'none' : 'purchase',
         busy: false,
         buttonLabel: `BUY • ${state.localizedPrice}`,
-        copy: state.errorMessage ?? 'The App Store will confirm the purchase and final localized price.',
+        copy: state.errorMessage ?? `${storeName} will confirm the purchase and final localized price.`,
         title: state.errorMessage ? 'Purchase could not start' : `Purchase ${target.title}`,
         tone: 'primary',
       };
@@ -121,11 +122,11 @@ export function commercePresentation(
       return {
         action: 'none',
         busy: true,
-        buttonLabel: state.waitingForStore ? 'WAITING FOR APP STORE…' : 'PURCHASING…',
+        buttonLabel: state.waitingForStore ? `WAITING FOR ${storeName.toUpperCase()}…` : 'PURCHASING…',
         copy: state.waitingForStore
-          ? 'The App Store is taking longer than usual. Keep this screen open; the purchase prompt may still appear.'
-          : 'Finish or cancel the purchase in the App Store prompt.',
-        title: state.waitingForStore ? 'Waiting for the App Store' : 'Purchase in progress',
+          ? `${storeName} is taking longer than usual. Keep this screen open; the purchase prompt may still appear.`
+          : `Finish or cancel the purchase in the ${storeName} prompt.`,
+        title: state.waitingForStore ? `Waiting for ${storeName}` : 'Purchase in progress',
         tone: 'primary',
       };
     case 'pending':
@@ -133,7 +134,7 @@ export function commercePresentation(
         action: 'none',
         busy: true,
         buttonLabel: 'PENDING APPROVAL',
-        copy: 'The App Store is waiting for approval. This screen will update when the purchase completes.',
+        copy: `${storeName} is waiting for approval. This screen will update when the purchase completes.`,
         title: 'Purchase pending',
         tone: 'warning',
       };

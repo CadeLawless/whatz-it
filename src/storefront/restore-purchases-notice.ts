@@ -2,11 +2,11 @@ import type { CommerceRestoreState } from './commerce-provider';
 
 type SuccessfulRestoreState = Extract<CommerceRestoreState, { status: 'success' }>;
 
-export function successfulRestoreNotice(state: SuccessfulRestoreState) {
+export function successfulRestoreNotice(state: SuccessfulRestoreState, accountName = 'Apple Account') {
   if (state.restoredProductCount === 0) {
     return {
       title: 'No purchases found',
-      message: 'No previous purchases were found for this Apple Account.',
+      message: `No previous purchases were found for this ${accountName}.`,
     };
   }
   if (state.newlyRestoredProductCount === 0) {
