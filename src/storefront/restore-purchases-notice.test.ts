@@ -24,4 +24,11 @@ describe('restore purchase notices', () => {
       restoredProductCount: 1,
     }).title, 'Purchases restored');
   });
+
+  it('names the Google Account when Android has no previous purchases', () => {
+    const notice = successfulRestoreNotice({
+      status: 'success', newlyRestoredProductCount: 0, restoredProductCount: 0,
+    }, 'Google Account');
+    assert.match(notice.message, /Google Account/);
+  });
 });

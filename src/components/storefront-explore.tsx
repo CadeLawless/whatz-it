@@ -7,6 +7,7 @@ import {
   Text,
   TextInput,
   View,
+  Platform,
 } from 'react-native';
 import Animated, {
   Easing,
@@ -186,7 +187,7 @@ export const StorefrontExplore = forwardRef<
 
     if (restore.state.status === 'success') {
       restoreNoticePending.current = false;
-      onRestoreNotice?.(successfulRestoreNotice(restore.state));
+      onRestoreNotice?.(successfulRestoreNotice(restore.state, Platform.OS === 'android' ? 'Google Account' : 'Apple Account'));
     } else if (restore.state.status === 'error') {
       restoreNoticePending.current = false;
       onRestoreNotice?.({

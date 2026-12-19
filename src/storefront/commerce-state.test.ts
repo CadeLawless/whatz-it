@@ -52,6 +52,15 @@ describe('storefront commerce state', () => {
     assert.match(presentation.copy, /taking longer than usual/i);
   });
 
+  it('uses Google Play wording for Android purchase and approval states', () => {
+    for (const state of [commerceStateFixtures.loading, commerceStateFixtures.available,
+      commerceStateFixtures.waitingForStore, commerceStateFixtures.pending]) {
+      const presentation = commercePresentation(state, paidDeck, 'Google Play');
+      assert.match(`${presentation.copy} ${presentation.title} ${presentation.buttonLabel}`, /Google Play/i);
+      assert.doesNotMatch(`${presentation.copy} ${presentation.title} ${presentation.buttonLabel}`, /App Store/i);
+    }
+  });
+
   it('labels disabled commerce in customer-friendly language', () => {
     const state = fallbackCommerceState(paidDeck);
     const presentation = commercePresentation(state, paidDeck);
