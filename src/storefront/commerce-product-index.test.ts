@@ -37,18 +37,24 @@ describe('commerce product index', () => {
   });
 
   it('only indexes available Google products and tiers', () => {
-    const catalog = {
+    const catalog: Parameters<typeof commerceProductFingerprint>[0] = {
       decks: [
         { id: 'available', storeProducts: { google: { productId: 'deck-live', status: 'available' } } },
         { id: 'draft', storeProducts: { google: { productId: 'deck-draft', status: 'draft' } } },
       ],
-      bundles: [{ id: 'bundle', storeProducts: { google: {
-        productId: 'bundle-live', status: 'available',
-        ownedDeckCountProducts: {
-          '1': { productId: 'tier-live', status: 'available' },
-          '2': { productId: 'tier-draft', status: 'draft' },
-        },
-      } } }],
+      bundles: [
+        { id: 'bundle', storeProducts: { google: {
+          productId: 'bundle-live', status: 'available',
+          ownedDeckCountProducts: {
+            '1': { productId: 'tier-live', status: 'available' },
+            '2': { productId: 'tier-draft', status: 'draft' },
+          },
+        } } },
+        { id: 'draft-bundle', storeProducts: { google: {
+          productId: 'bundle-draft', status: 'draft',
+          ownedDeckCountProducts: { '1': { productId: 'draft-parent-tier', status: 'available' } },
+        } } },
+      ],
     };
     assert.deepEqual([...commerceProductIndexFromFingerprint(commerceProductFingerprint(catalog, 'google')).keys()],
       ['deck-live', 'bundle-live', 'tier-live']);
