@@ -42,9 +42,11 @@ export function commerceProductFingerprint(
     if (mapping?.productId && mapping.status === 'available') {
       entries.push([mapping.productId, { kind: 'bundle', id: bundle.id }]);
     }
-    for (const tier of Object.values(mapping?.ownedDeckCountProducts ?? {})) {
-      if (tier.productId && tier.status === 'available') {
-        entries.push([tier.productId, { kind: 'bundle', id: bundle.id }]);
+    if (mapping?.status === 'available') {
+      for (const tier of Object.values(mapping.ownedDeckCountProducts ?? {})) {
+        if (tier.productId && tier.status === 'available') {
+          entries.push([tier.productId, { kind: 'bundle', id: bundle.id }]);
+        }
       }
     }
   }
