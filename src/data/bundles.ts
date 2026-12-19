@@ -27,18 +27,18 @@ const bundleCatalog: PortableCatalog =
 /* DECK_MANAGER_CATALOG_START */
 {
     "schemaVersion": 5,
-    "revision": 79,
-    "updatedAt": "2026-12-07T06:59:53Z",
+    "revision": 85,
+    "updatedAt": "2026-12-16T00:53:45Z",
     "decks": [
         {
             "id": "celebrity-shuffle",
             "order": 1,
-            "title": "Celebrity Shuffles",
+            "title": "Celebrity Shuffle",
             "description": "Hollywood Legends, famous musicians, sports heroes, and internet superstars.",
             "coverImage": "assets/images/decks/baseline/89c808874ae09c7d307861505979ac2061cb1f61d4af80d393daf8670c965629.webp",
-            "version": 15,
-            "cardContentVersion": 5,
-            "cardCount": 303,
+            "version": 17,
+            "cardContentVersion": 6,
+            "cardCount": 309,
             "featuredCards": [
                 {
                     "id": "star-023",
@@ -1283,6 +1283,30 @@ const bundleCatalog: PortableCatalog =
                 {
                     "id": "star-312",
                     "text": "Nikola Jokić"
+                },
+                {
+                    "id": "joseph-zada",
+                    "text": "Joseph Zada"
+                },
+                {
+                    "id": "mckenna-grace",
+                    "text": "Mckenna Grace"
+                },
+                {
+                    "id": "whitney-peak",
+                    "text": "Whitney Peak"
+                },
+                {
+                    "id": "ben-wang",
+                    "text": "Ben Wang"
+                },
+                {
+                    "id": "elle-fanning",
+                    "text": "Elle Fanning"
+                },
+                {
+                    "id": "woody-harrelson",
+                    "text": "Woody Harrelson"
                 }
             ]
         },
@@ -1760,9 +1784,9 @@ const bundleCatalog: PortableCatalog =
             "title": "Movie Mania",
             "description": "Movie lovers, this one's for you.",
             "coverImage": "assets/images/decks/baseline/3e6b2f069c9b417830adca343edea9d9c9f5fa26b2af8af7609652b5bc8981e8.webp",
-            "version": 2,
-            "cardContentVersion": 2,
-            "cardCount": 315,
+            "version": 4,
+            "cardContentVersion": 4,
+            "cardCount": 318,
             "featuredCards": [
                 {
                     "id": "movie-006",
@@ -1795,6 +1819,10 @@ const bundleCatalog: PortableCatalog =
                 {
                     "id": "movie-226",
                     "text": "Knives Out"
+                },
+                {
+                    "id": "the-odyssey",
+                    "text": "The Odyssey"
                 }
             ],
             "tags": [],
@@ -3059,6 +3087,19 @@ const bundleCatalog: PortableCatalog =
                 {
                     "id": "movie-315",
                     "text": "Fantastic Beasts and Where to Find Them"
+                },
+                {
+                    "id": "the-odyssey",
+                    "text": "The Odyssey"
+                },
+                {
+                    "id": "sunrise-on-the-reaping",
+                    "text": "Sunrise on the Reaping ",
+                    "byline": "The Hunger Games"
+                },
+                {
+                    "id": "project-hail-mary",
+                    "text": "Project Hail Mary"
                 }
             ]
         },
@@ -9623,37 +9664,29 @@ const bundleCatalog: PortableCatalog =
             "title": "Gone Viral",
             "description": "Internet legends, memes, trends, and viral moments.",
             "coverImage": "assets/images/decks/baseline/fbba3caf2280a856a7ca0fdba37b7e8e18d0197495227ca641aa037ce6b8d47e.webp",
-            "version": 3,
-            "cardContentVersion": 3,
-            "cardCount": 136,
+            "version": 6,
+            "cardContentVersion": 6,
+            "cardCount": 144,
             "featuredCards": [
                 {
                     "id": "internet-001",
                     "text": "TikTok"
                 },
                 {
-                    "id": "internet-029",
-                    "text": "Get Ready with Me"
-                },
-                {
-                    "id": "internet-052",
-                    "text": "Verified Account"
+                    "id": "unc",
+                    "text": "Unc"
                 },
                 {
                     "id": "internet-065",
                     "text": "POV"
                 },
                 {
-                    "id": "internet-082",
-                    "text": "ASMR"
-                },
-                {
-                    "id": "internet-108",
-                    "text": "Locked In"
-                },
-                {
                     "id": "internet-125",
                     "text": "IYKYK"
+                },
+                {
+                    "id": "internet-082",
+                    "text": "ASMR"
                 },
                 {
                     "id": "internet-207",
@@ -10092,20 +10125,12 @@ const bundleCatalog: PortableCatalog =
                     "text": "The Dress"
                 },
                 {
-                    "id": "internet-167",
-                    "text": "Charlie Bit My Finger"
-                },
-                {
                     "id": "internet-171",
                     "text": "Cash Me Outside"
                 },
                 {
                     "id": "internet-175",
                     "text": "Skibidi Toilet"
-                },
-                {
-                    "id": "internet-180",
-                    "text": "Ice Bucket Challenge"
                 },
                 {
                     "id": "internet-181",
@@ -10204,8 +10229,48 @@ const bundleCatalog: PortableCatalog =
                     "text": "Snap Streak"
                 },
                 {
-                    "id": "internet-354",
-                    "text": "BuzzFeed Quiz"
+                    "id": "mogging",
+                    "text": "Mogging"
+                },
+                {
+                    "id": "aura-farming",
+                    "text": "Aura Farming"
+                },
+                {
+                    "id": "maxxing",
+                    "text": "Maxxing"
+                },
+                {
+                    "id": "chopped",
+                    "text": "Chopped"
+                },
+                {
+                    "id": "unc",
+                    "text": "Unc"
+                },
+                {
+                    "id": "coded",
+                    "text": "Coded"
+                },
+                {
+                    "id": "crashing-out",
+                    "text": "Crashing Out"
+                },
+                {
+                    "id": "6-7",
+                    "text": "6-7"
+                },
+                {
+                    "id": "crine",
+                    "text": "Crine"
+                },
+                {
+                    "id": "sludge",
+                    "text": "Sludge"
+                },
+                {
+                    "id": "whimsy",
+                    "text": "Whimsy"
                 }
             ]
         },
