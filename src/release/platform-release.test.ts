@@ -4,11 +4,11 @@ import { describe, it } from 'node:test';
 import { platformReleaseCapabilities } from './platform-release';
 
 describe('platform release capabilities', () => {
-  it('keeps the catalog but hides the storefront and commerce on Android', () => {
+  it('enables the storefront and native commerce on Android', () => {
     assert.deepEqual(platformReleaseCapabilities('android'), {
       catalogUpdates: true,
-      nativeStoreCommerce: false,
-      storefront: false,
+      nativeStoreCommerce: true,
+      storefront: true,
     });
   });
 
@@ -26,5 +26,11 @@ describe('platform release capabilities', () => {
       nativeStoreCommerce: false,
       storefront: true,
     });
+  });
+
+  it('does not initialize native commerce on unsupported desktop platforms', () => {
+    for (const platform of ['macos', 'windows'] as const) {
+      assert.equal(platformReleaseCapabilities(platform).nativeStoreCommerce, false);
+    }
   });
 });
