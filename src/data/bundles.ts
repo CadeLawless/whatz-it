@@ -27,8 +27,8 @@ const bundleCatalog: PortableCatalog =
 /* DECK_MANAGER_CATALOG_START */
 {
     "schemaVersion": 5,
-    "revision": 85,
-    "updatedAt": "2026-12-16T00:53:45Z",
+    "revision": 91,
+    "updatedAt": "2026-12-21T05:57:47Z",
     "decks": [
         {
             "id": "celebrity-shuffle",
@@ -13568,7 +13568,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Lift Your Voice",
             "description": "From church classics to today's worship favorites!",
             "coverImage": "assets/images/decks/baseline/e69fe3ee1b414d423db40f957f4e0d9acd09ac088bfdd2455acb753a6a66e098.webp",
-            "version": 7,
+            "version": 8,
             "cardContentVersion": 3,
             "cardCount": 203,
             "featuredCards": [
@@ -13631,6 +13631,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.lift_your_voice",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.lift_your_voice",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13641,7 +13645,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Worship Icons",
             "description": "The biggest names in Christian music.",
             "coverImage": "assets/images/decks/baseline/29ba30902827e5793fcd42a00ab26e70862cff669f3f871c9e8c2da9ae2757a2.webp",
-            "version": 8,
+            "version": 9,
             "cardContentVersion": 4,
             "cardCount": 175,
             "featuredCards": [
@@ -13688,6 +13692,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.worship_icons",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.worship_icons",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13698,7 +13706,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Bible Characters",
             "description": "From Genesis to Revelation, test your Bible knowledge.",
             "coverImage": "assets/images/decks/baseline/73cd49beb143e036e75873c272fc0fb9ce8c74a2d61c2990b63b91e2b27a0012.webp",
-            "version": 5,
+            "version": 6,
             "cardContentVersion": 3,
             "cardCount": 109,
             "featuredCards": [
@@ -13736,6 +13744,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.bible_characters",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.bible_characters",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13746,7 +13758,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Growing Up Christian",
             "description": "The church kid experience in one deck.",
             "coverImage": "assets/images/decks/baseline/f99d481e66d0de19fd3738f18d5c7032f5d0c93a32c5d5b82ee96e3a470a47d2.webp",
-            "version": 8,
+            "version": 9,
             "cardContentVersion": 4,
             "cardCount": 156,
             "featuredCards": [
@@ -13788,6 +13800,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.growing_up_christian",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.growing_up_christian",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13798,7 +13814,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Accents & Impressions",
             "description": "Put your impression skills to the test!",
             "coverImage": "assets/images/decks/baseline/6718fbe9d2484e1edd674ed474eba6e76661cd4556a2af5fc0cb1c598bcbaa2a.webp",
-            "version": 6,
+            "version": 7,
             "cardContentVersion": 4,
             "cardCount": 80,
             "featuredCards": [
@@ -13849,6 +13865,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.accents_and_impressions",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.accents_and_impressions",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13859,7 +13879,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Rom-Com",
             "description": "The best romantic comedies of all time.",
             "coverImage": "assets/images/decks/baseline/8e9ec67baccebcd1562c3ace73c90ff6dabe7467e5d7f9e06c89f33f7620a520.webp",
-            "version": 5,
+            "version": 6,
             "cardContentVersion": 2,
             "cardCount": 105,
             "featuredCards": [
@@ -13905,6 +13925,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.rom_com",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.rom_com",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13915,7 +13939,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Commercial Classics",
             "description": "Classic slogans, catchphrases, and commercials as seen on TV.",
             "coverImage": "assets/images/decks/baseline/b21d005ca2afc120208f2b071221174800e6a3bacb709fe74b682a64496cbc1a.webp",
-            "version": 7,
+            "version": 8,
             "cardContentVersion": 3,
             "cardCount": 66,
             "featuredCards": [
@@ -13955,6 +13979,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.commercial_classics",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.commercial_classics",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -13965,7 +13993,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Movie Musicals",
             "description": "The greatest musicals ever shown on the big screen.",
             "coverImage": "assets/images/decks/baseline/6bd07c9bbbde662aa2eb5b8ef1450d3b82095f5f479e33e4c2d7e41b99d74e67.webp",
-            "version": 5,
+            "version": 6,
             "cardContentVersion": 2,
             "cardCount": 69,
             "featuredCards": [
@@ -14012,6 +14040,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.movie_musicals",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.movie_musicals",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14022,7 +14054,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Action Movies",
             "description": "Legendary heroes, massive stunts, and nonstop action.",
             "coverImage": "assets/images/decks/baseline/ce1169dda5d22368842fab1a82b0767e1c3fd8b14b6ec4a9ebd025363a3d530d.webp",
-            "version": 3,
+            "version": 4,
             "cardContentVersion": 2,
             "cardCount": 185,
             "featuredCards": [
@@ -14066,6 +14098,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.action_movies",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.action_movies",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14076,7 +14112,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Dramas",
             "description": "Big feelings, unforgettable stories, and all the drama.",
             "coverImage": "assets/images/decks/baseline/58c149a77f992ee0710983bf7f9c449c42a890a4659e98178347a057c54052c5.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 1,
             "cardCount": 118,
             "featuredCards": [
@@ -14120,6 +14156,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.dramas",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.dramas",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14130,7 +14170,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Halloween",
             "description": "A mix of Halloween movies, monsters, traditions, treats, and spooky favorites!",
             "coverImage": "assets/images/decks/baseline/a91c1ae4d93d4454cf9576811e0b89843175dd5f90b44ca854708d91337a94d1.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 122,
             "featuredCards": [
@@ -14169,6 +14209,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.halloween",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.halloween",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14179,7 +14223,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Fall Favorites",
             "description": "Pumpkin Spice and everything Fall!",
             "coverImage": "assets/images/decks/baseline/10ebcc882e3dd32c678085295641bb776cd38243c3f0fe5c9b9ab455b6ae41f0.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 110,
             "featuredCards": [
@@ -14217,6 +14261,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.fall_favorites",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.fall_favorites",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14227,7 +14275,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Thanksgiving",
             "description": "Turkey, pie, football, family, and all the Thanksgiving favorites!",
             "coverImage": "assets/images/decks/baseline/dbedf08c6035b174fa1927afa55edfd4bd44710955f2a520a70666aa7d9390d6.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 81,
             "featuredCards": [
@@ -14267,6 +14315,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.thanksgiving",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.thanksgiving",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14277,7 +14329,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Horror Movies",
             "description": "A mix of iconic horror movies in one deck.",
             "coverImage": "assets/images/decks/baseline/a2e0e4980499440b697543493c1b581030eabbc24bae813ff02c67834a09d25c.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 131,
             "featuredCards": [
@@ -14317,6 +14369,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.horror_movies",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.horror_movies",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14327,7 +14383,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Around the World",
             "description": "World traveler or geography fanatic? This deck is for you!",
             "coverImage": "assets/images/decks/baseline/b01947704f292e52c164584a8ffa1a3b682370bd6029785926ee86902326d101.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 165,
             "featuredCards": [
@@ -14367,6 +14423,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.around_the_world",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.around_the_world",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14377,7 +14437,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Villians",
             "description": "Evil plans, big egos, iconic villains. Think you know them all?",
             "coverImage": "assets/images/decks/baseline/598cb805c9a5dd035fd21bcb4aaf187a1d89ff1c9dc6f492c0f6fc6383585d48.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 2,
             "cardCount": 70,
             "featuredCards": [
@@ -14418,6 +14478,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.villians",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.villians",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14428,7 +14492,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Heroes",
             "description": "Saving the day never goes out of style. Guess these iconic heroes!",
             "coverImage": "assets/images/decks/baseline/e64c29e0e905e90ba205db0812119ab9896965a8482b40f456b1abf9b4f31776.webp",
-            "version": 3,
+            "version": 4,
             "cardContentVersion": 3,
             "cardCount": 89,
             "featuredCards": [
@@ -14468,6 +14532,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.heroes",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.heroes",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14478,7 +14546,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Superhero Movies",
             "description": "The most iconic superhero movies of all time.",
             "coverImage": "assets/images/decks/baseline/f8c637bb6bc411f31dab31de118948fc7d8a42a1e64bd90d7baccb906858b485.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 2,
             "cardCount": 66,
             "featuredCards": [
@@ -14518,6 +14586,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.superhero_movies",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.superhero_movies",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14528,7 +14600,7 @@ const bundleCatalog: PortableCatalog =
             "title": "International Cuisine",
             "description": "Put your culinary knowledge to the test with iconic dishes from across the globe.",
             "coverImage": "assets/images/decks/baseline/5f1c4a3647b08ceb7321ba2d690f355e739492323f64c3ab4151ea559c94feee.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 2,
             "cardCount": 117,
             "featuredCards": [
@@ -14571,6 +14643,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.international_cuisine",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.international_cuisine",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14581,7 +14657,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Name That Brand",
             "description": "From fast food to automobiles, can you name that brand?",
             "coverImage": "assets/images/decks/baseline/43527d67510b77bf4580d5ebe35926aba0dcc57c5b6eff043cc6d6dd56d9ce4c.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 151,
             "featuredCards": [
@@ -14620,6 +14696,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.name_that_brand",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.name_that_brand",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14630,7 +14710,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Game Night",
             "description": "Board games, card games, and game night favorites.",
             "coverImage": "assets/images/decks/baseline/a625064f77684496ed63761d90e89970a432d7666a62a8febb4bee80144c7a6e.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 79,
             "featuredCards": [
@@ -14671,6 +14751,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.game_night",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.game_night",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14681,7 +14765,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Christmas Music",
             "description": "All the Christmas songs stuck in your head every December!",
             "coverImage": "assets/images/decks/baseline/c013be69fd05fb16104843aa17e5ffa62d9afa17966cc6d6c272d687731a68f7.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 1,
             "cardCount": 62,
             "featuredCards": [
@@ -14731,6 +14815,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.christmas_music",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.christmas_music",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14741,7 +14829,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Christmas Movies",
             "description": "Guess iconic Christmas classics and the movies everyone debates whether they actually count.",
             "coverImage": "assets/images/decks/baseline/c97729fd1708992ebf7d722f405782e4b951d232da21f09a67155c7af83dda4e.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 1,
             "cardCount": 57,
             "featuredCards": [
@@ -14779,6 +14867,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.christmas_movies",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.christmas_movies",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14789,7 +14881,7 @@ const bundleCatalog: PortableCatalog =
             "title": "Christmas",
             "description": "Everything about the most wonderful time of the year!",
             "coverImage": "assets/images/decks/baseline/87a0445552a0e5db99c96ff21679609f9568e9c8a9325722076a7ad6607c394b.webp",
-            "version": 2,
+            "version": 3,
             "cardContentVersion": 1,
             "cardCount": 122,
             "featuredCards": [
@@ -14827,6 +14919,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.christmas",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.christmas",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14837,7 +14933,7 @@ const bundleCatalog: PortableCatalog =
             "title": "New Years",
             "description": "3...2...1...Happy New Year!",
             "coverImage": "assets/images/decks/baseline/d97a823912e119dfc4e0ac6043b2b798fd31c376cc8eb4075604e2d85e70226c.webp",
-            "version": 1,
+            "version": 2,
             "cardContentVersion": 1,
             "cardCount": 83,
             "featuredCards": [
@@ -14879,6 +14975,10 @@ const bundleCatalog: PortableCatalog =
                 "apple": {
                     "productId": "com.cadelawless.whatzit.deck.new_years",
                     "status": "available"
+                },
+                "google": {
+                    "productId": "wz.deck.new_years",
+                    "status": "available"
                 }
             },
             "cards": []
@@ -14917,7 +15017,7 @@ const bundleCatalog: PortableCatalog =
             "description": "Christmas Movies, Christmas Music, and all things to do with Christmastime.",
             "access": "paid",
             "price": 4.99,
-            "version": 1,
+            "version": 2,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.christmas",
@@ -14929,6 +15029,20 @@ const bundleCatalog: PortableCatalog =
                         },
                         "2": {
                             "productId": "com.cadelawless.whatzit.bundle.christmas.owned_2",
+                            "status": "available"
+                        }
+                    }
+                },
+                "google": {
+                    "productId": "wz.bundle.christmas",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "wz.bundle.christmas.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "wz.bundle.christmas.owned_2",
                             "status": "available"
                         }
                     }
@@ -14947,7 +15061,7 @@ const bundleCatalog: PortableCatalog =
             "description": "If you're a Christian or grew up in the church, these decks are for you!",
             "access": "paid",
             "price": 6.99,
-            "version": 2,
+            "version": 3,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.christianity",
@@ -14963,6 +15077,24 @@ const bundleCatalog: PortableCatalog =
                         },
                         "3": {
                             "productId": "com.cadelawless.whatzit.bundle.christianity.owned_3",
+                            "status": "available"
+                        }
+                    }
+                },
+                "google": {
+                    "productId": "wz.bundle.christianity",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "wz.bundle.christianity.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "wz.bundle.christianity.owned_2",
+                            "status": "available"
+                        },
+                        "3": {
+                            "productId": "wz.bundle.christianity.owned_3",
                             "status": "available"
                         }
                     }
@@ -14982,7 +15114,7 @@ const bundleCatalog: PortableCatalog =
             "description": "Lights. Camera. Action! Think you know your movies? Grab all of our movie decks together in one bundle.",
             "access": "paid",
             "price": 8.99,
-            "version": 3,
+            "version": 4,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.on_the_big_screen",
@@ -15005,6 +15137,28 @@ const bundleCatalog: PortableCatalog =
                             "status": "available"
                         }
                     }
+                },
+                "google": {
+                    "productId": "wz.bundle.on_the_big_screen",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "wz.bundle.on_the_big_screen.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "wz.bundle.on_the_big_screen.owned_2",
+                            "status": "available"
+                        },
+                        "3": {
+                            "productId": "wz.bundle.on_the_big_screen.owned_3",
+                            "status": "available"
+                        },
+                        "4": {
+                            "productId": "wz.bundle.on_the_big_screen.owned_4",
+                            "status": "available"
+                        }
+                    }
                 }
             },
             "deckIds": [
@@ -15022,7 +15176,7 @@ const bundleCatalog: PortableCatalog =
             "description": "Get the full superhero collection with all three decks: Heroes, Villains, and Superhero Movies.",
             "access": "paid",
             "price": 4.99,
-            "version": 2,
+            "version": 3,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.superhero_essentials",
@@ -15034,6 +15188,20 @@ const bundleCatalog: PortableCatalog =
                         },
                         "2": {
                             "productId": "com.cadelawless.whatzit.bundle.superhero_essentials.owned_2",
+                            "status": "available"
+                        }
+                    }
+                },
+                "google": {
+                    "productId": "wz.bundle.superhero_essentials",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "wz.bundle.superhero_essentials.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "wz.bundle.superhero_essentials.owned_2",
                             "status": "available"
                         }
                     }
@@ -15052,7 +15220,7 @@ const bundleCatalog: PortableCatalog =
             "description": "Cozy up with our seasonal mix of fall decks, including Halloween, Thanksgiving, Fall Favorites, and Horror Movies.",
             "access": "paid",
             "price": 6.99,
-            "version": 4,
+            "version": 5,
             "storeProducts": {
                 "apple": {
                     "productId": "com.cadelawless.whatzit.bundle.hello_fall",
@@ -15068,6 +15236,24 @@ const bundleCatalog: PortableCatalog =
                         },
                         "3": {
                             "productId": "com.cadelawless.whatzit.bundle.hello_fall.owned_3",
+                            "status": "available"
+                        }
+                    }
+                },
+                "google": {
+                    "productId": "wz.bundle.hello_fall",
+                    "status": "available",
+                    "ownedDeckCountProducts": {
+                        "1": {
+                            "productId": "wz.bundle.hello_fall.owned_1",
+                            "status": "available"
+                        },
+                        "2": {
+                            "productId": "wz.bundle.hello_fall.owned_2",
+                            "status": "available"
+                        },
+                        "3": {
+                            "productId": "wz.bundle.hello_fall.owned_3",
                             "status": "available"
                         }
                     }
