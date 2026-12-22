@@ -59,6 +59,22 @@
         "EXPO_PUBLIC_COMMERCE_TESTING": "enabled"
       }
     },
+    "play-internal": {
+      "autoIncrement": true,
+      "distribution": "store",
+      "environment": "preview",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "APP_VARIANT": "preview",
+        "EXPO_PUBLIC_CATALOG_ENVIRONMENT": "staging",
+        "EXPO_PUBLIC_CATALOG_SOURCE": "sqlite",
+        "EXPO_PUBLIC_CATALOG_SYNC": "enabled",
+        "EXPO_PUBLIC_CATALOG_MANIFEST_URL": "https://api-staging.playwhatzit.com/api/v1/catalog/manifest",
+        "EXPO_PUBLIC_COMMERCE_API_BASE_URL": "https://api-staging.playwhatzit.com"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "environment": "production",
@@ -72,6 +88,12 @@
     }
   },
   "submit": {
+    "play-internal": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "completed"
+      }
+    },
     "production": {
       "android": {
         "track": "internal",
