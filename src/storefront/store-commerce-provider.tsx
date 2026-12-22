@@ -37,6 +37,7 @@ import {
 } from './commerce-state';
 import { installEntitledDeck } from './entitled-deck-installer';
 import { APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID } from './lifetime-access';
+import { GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID } from './google-promo-access';
 import {
   EntitledDeckPreparationError,
   EntitledDeckPreparationQueue,
@@ -431,7 +432,8 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       ? currentActive
       : null;
     const target = storeProducts.get(purchase.productId) ?? active?.target;
-    if (!target && purchase.productId !== APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID) return;
+    if (!target && purchase.productId !== APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID
+        && purchase.productId !== GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID) return;
     if (!apiBaseUrl || !identity || !storePlatform) {
       logCommerceDiagnostic('purchase-processing-missing-prerequisite', {
         apiConfigured: Boolean(apiBaseUrl),
@@ -572,22 +574,32 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     processPurchaseRef.current = processPurchase;
   }, [processPurchase]);
 
-  const refreshAppleLifetimeAccess = useCallback(async () => {
-    if (storePlatform !== 'apple' || !apiBaseUrl || !identity || !connected
+  const refreshLifetimeAccess = useCallback(async () => {
+    if (!storePlatform || !apiBaseUrl || !identity || !connected
         || lifetimeRefreshInFlight.current || restoreInFlight.current) return;
     lifetimeRefreshInFlight.current = true;
     try {
       await connectionRefreshRef.current;
-      const purchases = await getAvailablePurchases({
-        alsoPublishToEventListenerIOS: false,
-        onlyIncludeActiveItemsIOS: true,
-      });
+      const purchases = storePlatform === 'apple'
+        ? await getAvailablePurchases({
+            alsoPublishToEventListenerIOS: false,
+            onlyIncludeActiveItemsIOS: true,
+          })
+        : await getAvailablePurchases();
       const offer = purchases.find((purchase) =>
-        purchase.productId === APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID
+        purchase.productId === (storePlatform === 'apple'
+          ? APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID : GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID)
         && purchase.purchaseState === 'purchased'
         && Boolean(purchase.purchaseToken));
       if (!offer?.purchaseToken) return;
-      const entitlements = await verifyApplePurchase(apiBaseUrl, identity, offer.purchaseToken, 'restore');
+      const entitlements = storePlatform === 'apple'
+        ? await verifyApplePurchase(apiBaseUrl, identity, offer.purchaseToken, 'restore')
+        : await verifyGooglePurchase(apiBaseUrl, identity, {
+            productId: offer.productId,
+            purchaseToken: offer.purchaseToken,
+            packageName: ('packageNameAndroid' in offer
+              ? offer.packageNameAndroid : null) ?? Constants.expoConfig?.android?.package ?? '',
+          }, 'restore');
       await persistEntitlements(entitlements);
       await prepareEntitledDecks(entitlements, identity);
       processedTransactions.current.add(offer.transactionId ?? offer.id);
@@ -603,10 +615,10 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     let cancelled = false;
     void Promise.resolve().then(() => {
-      if (!cancelled) void refreshAppleLifetimeAccess();
+      if (!cancelled) void refreshLifetimeAccess();
     });
     return () => { cancelled = true; };
-  }, [refreshAppleLifetimeAccess]);
+  }, [refreshLifetimeAccess]);
 
   useEffect(() => {
     let cancelled = false;
@@ -651,11 +663,11 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       if (state === 'active') {
         void refreshCommerceConnection();
         void refreshStoreProducts();
-        void refreshAppleLifetimeAccess();
+        void refreshLifetimeAccess();
       }
     });
     return () => subscription.remove();
-  }, [refreshAppleLifetimeAccess, refreshCommerceConnection, refreshStoreProducts]);
+  }, [refreshLifetimeAccess, refreshCommerceConnection, refreshStoreProducts]);
 
   useEffect(() => {
     if (!connected || !storePlatform || storeProducts.size === 0) return;
@@ -872,7 +884,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
           })
         : await reconcileGooglePurchases({
             purchases,
-            knownProductIds: new Set(storeProducts.keys()),
+            knownProductIds: new Set([...storeProducts.keys(), GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID]),
             verify: (purchase) => verifyGooglePurchase(apiBaseUrl, identity, {
               productId: purchase.productId,
               purchaseToken: purchase.purchaseToken ?? '',
@@ -891,7 +903,9 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
           && purchase.purchaseToken
           && (storeProducts.has(purchase.productId)
             || (storePlatform === 'apple'
-              && purchase.productId === APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID))
+              && purchase.productId === APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID)
+            || (storePlatform === 'google'
+              && purchase.productId === GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID))
         ) {
           processedTransactions.current.add(purchase.transactionId ?? purchase.id);
         }
