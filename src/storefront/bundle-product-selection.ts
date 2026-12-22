@@ -37,15 +37,20 @@ export function selectBundleProduct(
   const fullPriceProductId = mapping?.status === 'available'
     ? mapping.productId
     : null;
-  const tier = alreadyOwnedDeckCount > 0
+  const tier = fullPriceProductId && alreadyOwnedDeckCount > 0
     ? mapping?.ownedDeckCountProducts?.[String(alreadyOwnedDeckCount)]
     : undefined;
   const tierProductId = tier?.status === 'available' ? tier.productId : null;
+  // Published Google bundles require every tier. If an older or malformed
+  // catalog omits one, do not offer the full product at the wrong price.
+  const usedFullPriceFallback = alreadyOwnedDeckCount > 0 && tierProductId === null;
 
   return {
     alreadyOwnedDeckCount,
-    productId: tierProductId ?? fullPriceProductId,
+    productId: usedFullPriceFallback && platform === 'google'
+      ? null
+      : tierProductId ?? fullPriceProductId,
     totalDeckCount,
-    usedFullPriceFallback: alreadyOwnedDeckCount > 0 && tierProductId === null,
+    usedFullPriceFallback: usedFullPriceFallback && platform === 'apple',
   };
 }

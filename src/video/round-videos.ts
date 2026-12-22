@@ -429,8 +429,12 @@ export async function prepareRoundVideoExports(videos: RoundVideo[]) {
 export async function saveRoundVideoToDevice(video: RoundVideo) {
   if (Platform.OS === 'web') throw new Error('Saving videos is only available on a device.');
   const { Asset, requestPermissionsAsync } = await import('expo-media-library');
-  const permission = await requestPermissionsAsync(true, ['video']);
-  if (!permission.granted) throw new Error('Media library permission was not granted.');
+  // Android 11+ can add an app-owned video to MediaStore without storage access.
+  // Older Android versions and iOS still need write-only permission.
+  if (Platform.OS !== 'android' || Number(Platform.Version) < 30) {
+    const permission = await requestPermissionsAsync(true, ['video']);
+    if (!permission.granted) throw new Error('Media library permission was not granted.');
+  }
   const saveUri = video.requiresBrandedExport || video.events?.length ? video.exportUri : video.uri;
   if (!saveUri) throw new Error('This video is still being prepared.');
   const { File } = await import('expo-file-system');
