@@ -89,6 +89,16 @@ After installing the new Play build, use Restore Purchases to recover any test
 purchase that completed in Google Play before content became available. Keep
 production builds and production purchase verification on the production API.
 
+Refund and revocation check for issue #47: on a license tester account, buy a
+direct deck, a bundle, and redeem the hidden All-Deck Access promo in separate
+runs. Confirm each unlocks its decks, then refund and revoke that transaction
+in Play Console. While the device is offline, confirm the last verified decks
+remain playable. Reconnect and tap Restore Purchases (or restart the app), then
+confirm only the refunded grant disappears. For a bundle, check its purchase-time
+deck set. For All-Deck Access, check a deck published after the promo was
+redeemed. Repeat Restore Purchases and confirm ownership does not change again.
+Also repeat with another valid grant for the same deck to confirm it stays open.
+
 ## Catalog rollout and rollback
 
 The app uses the local SQLite catalog by default. On first launch it imports the
