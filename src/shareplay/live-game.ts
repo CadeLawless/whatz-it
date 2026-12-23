@@ -17,7 +17,7 @@ type Callbacks = {
   send: (body: string, recipients: string[]) => Promise<void>;
   cards: (deckId: string) => RemoteCard[] | null | Promise<RemoteCard[] | null>;
   initialMode?: () => GameMode;
-  onCardSeen?: (card: RemoteCard) => void;
+  onCardSeen?: (card: RemoteCard, deckId: string) => void;
   availableDeckIds: () => string[];
   onDecks: (selectedDeckId: string | null, availableDeckIds: string[], durationSeconds: number,
     mode: GameMode, controllerId: string | null) => void;
@@ -248,7 +248,7 @@ export class LiveGame {
         const key = JSON.stringify([view.sessionId, view.roundId, card.answer, card.byline]);
         if (this.rememberedCards.has(key)) continue;
         this.rememberedCards.add(key);
-        this.callbacks.onCardSeen?.(card);
+        this.callbacks.onCardSeen?.(card, view.deck.deckId);
       }
     }
     if (view && this.session?.isHost) this.guesserId = view.guesserId;

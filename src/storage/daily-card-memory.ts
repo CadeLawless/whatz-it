@@ -1,15 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
-  cardContentKey,
+  clearDeckCycle,
+  deckCardKey,
   getRoundCardPool,
   migrateDailyCardMemory,
+  migrateV2CardMemory,
   parseCardMemory,
   type StoredCardMemory,
 } from '@/game/daily-card-memory';
 import type { Card, Deck } from '@/types/deck';
 
-const STORAGE_KEY = 'whatz-it:card-memory:v2';
+const STORAGE_KEY = 'whatz-it:card-memory:v3';
+const PREVIOUS_STORAGE_KEY = 'whatz-it:card-memory:v2';
 const LEGACY_STORAGE_KEY = 'whatz-it:daily-card-memory:v1';
 
 let memory: StoredCardMemory | null = null;
@@ -17,32 +20,49 @@ let loadingPromise: Promise<StoredCardMemory> | null = null;
 let saveQueue: Promise<void> = Promise.resolve();
 
 export async function loadRoundCardIds(
+  deckId: string,
   cards: readonly Card[],
   decks: readonly Pick<Deck, 'id' | 'cards'>[],
 ): Promise<string[]> {
   const currentMemory = await loadMemory(decks);
-  return getRoundCardPool(cards, currentMemory, new Set(), Date.now());
+  return selectRoundCardIds(deckId, cards, currentMemory, new Set());
 }
 
 export function replenishRoundCardIds(
+  deckId: string,
   cards: readonly Card[],
   shownThisRound: ReadonlySet<string>,
 ): string[] {
-  return getRoundCardPool(cards, memory ?? {}, shownThisRound, Date.now());
+  return selectRoundCardIds(deckId, cards, memory ?? {}, shownThisRound);
 }
 
-export function rememberCard(card: Pick<Card, 'text' | 'byline'>): void {
+export function rememberCard(deckId: string, card: Pick<Card, 'text' | 'byline'>): void {
   if (!memory) return;
-  memory[cardContentKey(card)] = Date.now();
+  memory[deckCardKey(deckId, card)] = Date.now();
   void persistMemory(memory);
 }
 
 export async function rememberSharedCard(
+  deckId: string,
   card: Pick<Card, 'text' | 'byline'>,
   decks: readonly Pick<Deck, 'id' | 'cards'>[],
 ): Promise<void> {
   await loadMemory(decks);
-  rememberCard(card);
+  rememberCard(deckId, card);
+}
+
+function selectRoundCardIds(
+  deckId: string,
+  cards: readonly Card[],
+  currentMemory: StoredCardMemory,
+  shownThisRound: ReadonlySet<string>,
+): string[] {
+  const { cardIds, cycleComplete } = getRoundCardPool(deckId, cards, currentMemory, shownThisRound);
+  if (cycleComplete) {
+    clearDeckCycle(currentMemory, deckId);
+    void persistMemory(currentMemory);
+  }
+  return cardIds;
 }
 
 async function loadMemory(decks: readonly Pick<Deck, 'id' | 'cards'>[]): Promise<StoredCardMemory> {
@@ -52,8 +72,11 @@ async function loadMemory(decks: readonly Pick<Deck, 'id' | 'cards'>[]): Promise
   const request = AsyncStorage.getItem(STORAGE_KEY)
     .then(async (storedValue) => {
       if (storedValue !== null) return parseCardMemory(storedValue, Date.now());
-      const legacyValue = await AsyncStorage.getItem(LEGACY_STORAGE_KEY);
-      const migrated = migrateDailyCardMemory(legacyValue, decks, new Date());
+      const previousValue = await AsyncStorage.getItem(PREVIOUS_STORAGE_KEY);
+      const legacyValue = previousValue === null ? await AsyncStorage.getItem(LEGACY_STORAGE_KEY) : null;
+      const migrated = previousValue === null
+        ? migrateDailyCardMemory(legacyValue, decks, new Date())
+        : migrateV2CardMemory(previousValue, decks, Date.now());
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
       return migrated;
     })

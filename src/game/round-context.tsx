@@ -22,7 +22,7 @@ import { clampRoundDuration } from '@/game/round-duration';
 import { captureRoundDeck, resolveRoundDeck } from '@/game/round-deck-snapshot';
 import { captureRoundResultSnapshot } from '@/game/round-result-snapshot';
 import { resolveRoundTransition } from '@/game/round-transition';
-import { shuffle } from '@/game/shuffle';
+import { shuffle, shuffleAvoidingFirst } from '@/game/shuffle';
 import {
   loadRoundCardIds,
   rememberCard as rememberSeenCard,
@@ -158,7 +158,7 @@ export function RoundProvider({ children }: PropsWithChildren) {
   const rememberCard = useCallback((deckId: string | null, cardId: string | undefined) => {
     if (!deckId || !cardId) return;
     const card = getDeckById(deckId)?.cards.find((candidate) => candidate.id === cardId);
-    if (card) rememberSeenCard(card);
+    if (card) rememberSeenCard(deckId, card);
   }, [getDeckById]);
 
   const dispatch = useCallback((action: RoundAction) => {
@@ -909,6 +909,7 @@ export function RoundProvider({ children }: PropsWithChildren) {
         if (!deck) return false;
         const capturedDeck = captureRoundDeck(deck);
         const cardIds = await loadRoundCardIds(
+          capturedDeck.id,
           capturedDeck.cards,
           catalogRef.current.decks,
         );
@@ -1148,7 +1149,10 @@ function replenishDeck(
         return card ? [cardContentKey(card)] : [];
       }),
   );
-  return shuffle(replenishRoundCardIds(deck.cards, shownThisRound));
+  return shuffleAvoidingFirst(
+    replenishRoundCardIds(deck.id, deck.cards, shownThisRound),
+    round.cardOrder[round.currentCardIndex],
+  );
 }
 
 export function useRound() {
