@@ -71,6 +71,24 @@ npm start
 
 The application identifiers are `com.cadelawless.whatzit` on both platforms.
 
+### Google Play internal purchase testing
+
+Use the `play-internal` profile for a release build installed through Google
+Play's internal-testing track. It keeps the production Android package ID so
+Play Billing works, but connects to the staging catalog and purchase API so
+license-tester transactions can be verified. The regular `production` profile
+connects to the production purchase API, which rejects Google Play test
+purchases. The installable `preview` APK is not a Play internal-testing build.
+
+```bash
+npx eas-cli@latest build --platform android --profile play-internal
+npx eas-cli@latest submit --platform android --profile play-internal --id <build-id>
+```
+
+After installing the new Play build, use Restore Purchases to recover any test
+purchase that completed in Google Play before content became available. Keep
+production builds and production purchase verification on the production API.
+
 ## Catalog rollout and rollback
 
 The app uses the local SQLite catalog by default. On first launch it imports the
