@@ -12,6 +12,13 @@ type ReconcileGooglePurchasesOptions = {
   prepareEntitledDecks: (entitlements: CommerceEntitlements) => Promise<void>;
 };
 
+export class GoogleRestorePreparationError extends Error {
+  constructor(public readonly cause: unknown) {
+    super('Entitled deck preparation failed');
+    this.name = 'GoogleRestorePreparationError';
+  }
+}
+
 export async function reconcileGooglePurchases({
   purchases,
   knownProductIds,
@@ -43,6 +50,10 @@ export async function reconcileGooglePurchases({
   }
   const entitlements = await fetchEntitlements();
   await persistEntitlements(entitlements);
-  await prepareEntitledDecks(entitlements);
+  try {
+    await prepareEntitledDecks(entitlements);
+  } catch (error) {
+    throw new GoogleRestorePreparationError(error);
+  }
   return { entitlements, finishFailureCount, verifiedTransactionCount };
 }
