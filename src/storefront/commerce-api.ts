@@ -158,6 +158,19 @@ function verifyGoogleTransaction(
   );
 }
 
+export function reconcileGoogleSnapshot(
+  baseUrl: string,
+  identity: InstallationIdentity,
+  purchaseTokens: string[],
+): Promise<CommerceEntitlements> {
+  return authenticatedRequest(
+    baseUrl,
+    '/api/v1/purchases/google/reconcile',
+    identity,
+    { method: 'POST', body: JSON.stringify({ purchaseTokens }) },
+  );
+}
+
 async function apiRequest<T = unknown>(baseUrl: string, path: string, init: RequestInit) {
   const requestId = createRequestId();
   const startedAt = Date.now();

@@ -11,6 +11,7 @@ import {
   configuredCommerceApiBaseUrl,
   CommerceApiError,
   fetchEntitlements,
+  reconcileGoogleSnapshot,
   registerInstallation,
   resetSandboxPurchases,
   type CommerceEntitlements,
@@ -586,6 +587,24 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
             onlyIncludeActiveItemsIOS: true,
           })
         : await getAvailablePurchases();
+      if (storePlatform === 'google') {
+        await reconcileGooglePurchases({
+          purchases,
+          knownProductIds: new Set([...storeProducts.keys(), GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID]),
+          verify: (purchase) => verifyGooglePurchase(apiBaseUrl, identity, {
+            productId: purchase.productId,
+            purchaseToken: purchase.purchaseToken ?? '',
+            packageName: ('packageNameAndroid' in purchase
+              ? purchase.packageNameAndroid : null) ?? Constants.expoConfig?.android?.package ?? '',
+          }, 'restore'),
+          finish: (purchase) => finishTransaction({ purchase, isConsumable: false }),
+          fetchEntitlements: () => fetchEntitlements(apiBaseUrl, identity),
+          reconcileSnapshot: (tokens) => reconcileGoogleSnapshot(apiBaseUrl, identity, tokens),
+          persistEntitlements,
+          prepareEntitledDecks: (entitlements) => prepareEntitledDecks(entitlements, identity),
+        });
+        return;
+      }
       const offer = purchases.find((purchase) =>
         purchase.productId === (storePlatform === 'apple'
           ? APPLE_LIFETIME_ALL_DECKS_PRODUCT_ID : GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID)
@@ -610,7 +629,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     } finally {
       lifetimeRefreshInFlight.current = false;
     }
-  }, [apiBaseUrl, connected, identity, persistEntitlements, prepareEntitledDecks, storePlatform]);
+  }, [apiBaseUrl, connected, finishTransaction, identity, persistEntitlements, prepareEntitledDecks, storePlatform, storeProducts]);
 
   useEffect(() => {
     let cancelled = false;
@@ -896,6 +915,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
             }, 'restore'),
             finish: (purchase) => finishTransaction({ purchase, isConsumable: false }),
             fetchEntitlements: () => fetchEntitlements(apiBaseUrl, identity),
+            reconcileSnapshot: (purchaseTokens) => reconcileGoogleSnapshot(apiBaseUrl, identity, purchaseTokens),
             persistEntitlements,
             prepareEntitledDecks: (entitlements) => prepareEntitledDecks(entitlements, identity),
           });

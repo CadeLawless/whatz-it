@@ -13,6 +13,54 @@ const entitlements = {
 };
 
 describe('Google purchase restoration', () => {
+  it('reconciles a successful snapshot after verification and persists the reduced ownership', async () => {
+    const calls: string[] = [];
+    const reduced = { ...entitlements, products: [], deckIds: [], allAccess: false };
+    const result = await reconcileGooglePurchases({
+      purchases: [{ id: 'revoked', productId: 'bundle-owned-1', purchaseState: 'canceled', purchaseToken: 'revoked-token' } as unknown as Purchase],
+      knownProductIds: new Set(['bundle-owned-1']),
+      verify: async () => { throw new Error('unexpected verification'); },
+      finish: async () => { throw new Error('unexpected finish'); },
+      fetchEntitlements: async () => { throw new Error('snapshot must be authoritative'); },
+      reconcileSnapshot: async (tokens) => {
+        assert.deepEqual(tokens, []);
+        calls.push('reconcile');
+        return reduced;
+      },
+      persistEntitlements: async (value) => { assert.deepEqual(value, reduced); calls.push('persist'); },
+      prepareEntitledDecks: async () => { calls.push('prepare'); },
+    });
+    assert.deepEqual(result.entitlements, reduced);
+    assert.deepEqual(calls, ['reconcile', 'persist', 'prepare']);
+  });
+
+  it('holds the last verified ownership while a Play purchase is pending', async () => {
+    const result = await reconcileGooglePurchases({
+      purchases: [{ productId: 'bundle-owned-1', purchaseState: 'pending', purchaseToken: 'pending-token' } as Purchase],
+      knownProductIds: new Set(['bundle-owned-1']),
+      verify: async () => { throw new Error('unexpected verification'); },
+      finish: async () => {},
+      fetchEntitlements: async () => entitlements,
+      reconcileSnapshot: async () => { throw new Error('pending snapshot must not revoke'); },
+      persistEntitlements: async () => {},
+      prepareEntitledDecks: async () => {},
+    });
+    assert.deepEqual(result.entitlements, entitlements);
+  });
+
+  it('does not replace cached ownership when snapshot reconciliation fails', async () => {
+    let persisted = false;
+    await assert.rejects(reconcileGooglePurchases({
+      purchases: [], knownProductIds: new Set(),
+      verify: async () => entitlements,
+      finish: async () => {},
+      fetchEntitlements: async () => entitlements,
+      reconcileSnapshot: async () => { throw new Error('service unavailable'); },
+      persistEntitlements: async () => { persisted = true; },
+      prepareEntitledDecks: async () => {},
+    }), /service unavailable/);
+    assert.equal(persisted, false);
+  });
   it('verifies a hidden promo once and prepares all entitled decks', async () => {
     const calls: string[] = [];
     const promo = {

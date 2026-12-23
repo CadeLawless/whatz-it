@@ -8,6 +8,7 @@ type ReconcileGooglePurchasesOptions = {
   verify: (purchase: Purchase) => Promise<CommerceEntitlements>;
   finish: (purchase: Purchase) => Promise<unknown>;
   fetchEntitlements: () => Promise<CommerceEntitlements>;
+  reconcileSnapshot?: (purchaseTokens: string[]) => Promise<CommerceEntitlements>;
   persistEntitlements: (entitlements: CommerceEntitlements) => Promise<unknown>;
   prepareEntitledDecks: (entitlements: CommerceEntitlements) => Promise<void>;
 };
@@ -25,6 +26,7 @@ export async function reconcileGooglePurchases({
   verify,
   finish,
   fetchEntitlements,
+  reconcileSnapshot,
   persistEntitlements,
   prepareEntitledDecks,
 }: ReconcileGooglePurchasesOptions) {
@@ -48,7 +50,15 @@ export async function reconcileGooglePurchases({
       finishFailureCount += 1;
     }
   }
-  const entitlements = await fetchEntitlements();
+  const snapshotTokens = Array.from(new Set(
+    purchases.filter((purchase) => purchase.purchaseToken
+      && (purchase.purchaseState === 'purchased' || purchase.purchaseState === 'pending'))
+      .map((purchase) => purchase.purchaseToken!),
+  ));
+  const hasPendingPurchase = purchases.some((purchase) => purchase.purchaseState === 'pending');
+  const entitlements = reconcileSnapshot && !hasPendingPurchase
+    ? await reconcileSnapshot(snapshotTokens)
+    : await fetchEntitlements();
   await persistEntitlements(entitlements);
   try {
     await prepareEntitledDecks(entitlements);
