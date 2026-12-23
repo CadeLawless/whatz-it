@@ -23,7 +23,7 @@ import {
   collectApplePurchasesForRestore,
   reconcileApplePurchases,
 } from './apple-purchase-restore';
-import { reconcileGooglePurchases } from './google-purchase-restore';
+import { GoogleRestorePreparationError, reconcileGooglePurchases } from './google-purchase-restore';
 import {
   CommerceProvider,
   type CommerceAdapter,
@@ -842,6 +842,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
     restoreInFlight.current = true;
     const ownedBeforeRestore = new Set(ownedProducts.map((product) => product.productId));
     const startedAt = Date.now();
+    let restoreStage: 'store' | 'service' = 'store';
     logCommerceDiagnostic('restore.started', {
       ownedProductCount: ownedBeforeRestore.size,
     });
@@ -870,6 +871,7 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
         elapsedMs: Date.now() - startedAt,
         purchaseCount: purchases.length,
       });
+      restoreStage = 'service';
       const result = storePlatform === 'apple'
         ? await reconcileApplePurchases({
             purchases,
@@ -934,9 +936,11 @@ export function StoreCommerceProvider({ children }: PropsWithChildren) {
       }, 'warn');
       setRestoreState({
         status: 'error',
-        message: process.env.EXPO_PUBLIC_COMMERCE_TESTING === 'enabled'
-          ? purchaseFailureMessage(error)
-          : 'Your purchases are safe, but restoration could not finish. Please try again.',
+        message: error instanceof GoogleRestorePreparationError
+          ? 'Your purchases were restored, but some decks could not download. Tap Restore Purchases to try again.'
+          : restoreStage === 'store'
+            ? 'Could not check purchases with the store. Tap Restore Purchases to try again.'
+            : 'Could not verify purchases with the service. Tap Restore Purchases to try again.',
       });
     } finally {
       restoreInFlight.current = false;

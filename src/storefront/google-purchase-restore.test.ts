@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Purchase } from 'expo-iap';
 
-import { reconcileGooglePurchases } from './google-purchase-restore';
+import { GoogleRestorePreparationError, reconcileGooglePurchases } from './google-purchase-restore';
 import { GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID } from './google-promo-access';
 
 const entitlements = {
@@ -33,6 +33,7 @@ describe('Google purchase restoration', () => {
       },
     });
     assert.equal(result.entitlements.allAccess, true);
+    assert.equal(result.verifiedTransactionCount, 1);
     assert.deepEqual(calls, ['verify', 'finish', 'fetch', 'persist', 'prepare']);
   });
 
@@ -72,6 +73,57 @@ describe('Google purchase restoration', () => {
     assert.equal(result.verifiedTransactionCount, 0);
     assert.deepEqual(result.entitlements.deckIds, []);
     assert.deepEqual(calls, ['fetch', 'persist', 'prepare']);
+  });
+
+  it('finds no promo on a replacement installation with no Google purchases', async () => {
+    const result = await reconcileGooglePurchases({
+      purchases: [],
+      knownProductIds: new Set([GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID]),
+      verify: async () => { throw new Error('unexpected verification'); },
+      finish: async () => { throw new Error('unexpected finish'); },
+      fetchEntitlements: async () => ({ ...entitlements, products: [], deckIds: [] }),
+      persistEntitlements: async () => {},
+      prepareEntitledDecks: async () => {},
+    });
+    assert.equal(result.verifiedTransactionCount, 0);
+    assert.deepEqual(result.entitlements.deckIds, []);
+  });
+
+  it('re-verifies the same promo on a repeated restore and keeps the entitlement result stable', async () => {
+    let verifies = 0;
+    const promo = {
+      productId: GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID,
+      purchaseState: 'purchased', purchaseToken: 'promo-token',
+    } as Purchase;
+    const restore = () => reconcileGooglePurchases({
+      purchases: [promo],
+      knownProductIds: new Set([GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID]),
+      verify: async () => { verifies += 1; return { ...entitlements, allAccess: true }; },
+      finish: async () => {},
+      fetchEntitlements: async () => ({ ...entitlements, allAccess: true }),
+      persistEntitlements: async () => {},
+      prepareEntitledDecks: async () => {},
+    });
+    assert.deepEqual((await restore()).entitlements, (await restore()).entitlements);
+    assert.equal(verifies, 2);
+  });
+
+  it('keeps verified ownership retryable when one deck fails to download', async () => {
+    let persisted = false;
+    const promo = {
+      productId: GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID,
+      purchaseState: 'purchased', purchaseToken: 'promo-token',
+    } as Purchase;
+    await assert.rejects(reconcileGooglePurchases({
+      purchases: [promo],
+      knownProductIds: new Set([GOOGLE_PROMO_ALL_DECKS_PRODUCT_ID]),
+      verify: async () => ({ ...entitlements, allAccess: true }),
+      finish: async () => {},
+      fetchEntitlements: async () => ({ ...entitlements, allAccess: true }),
+      persistEntitlements: async () => { persisted = true; },
+      prepareEntitledDecks: async () => { throw new Error('deck b failed'); },
+    }), GoogleRestorePreparationError);
+    assert.equal(persisted, true);
   });
 
   it('does not finish or grant a purchase when verification fails', async () => {
