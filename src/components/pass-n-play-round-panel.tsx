@@ -95,12 +95,8 @@ export function PassNPlayRoundPanel(props: Props) {
       {status === 'playing' && (
         <View key="answer-actions" style={[styles.footer, props.isRecording && styles.recordingFooter]}>
           <View style={styles.actions}>
-            <View style={styles.actionColumn}>
-              <Action label="SKIP" onPress={props.onPass} secondary equalWidth />
-            </View>
-            <View style={styles.actionColumn}>
-              <Action label="CORRECT" onPress={props.onCorrect} equalWidth nextCard />
-            </View>
+            <Action label="SKIP" onPress={props.onPass} secondary equalWidth />
+            <Action label="CORRECT" onPress={props.onCorrect} equalWidth nextCard />
           </View>
         </View>
       )}
@@ -155,12 +151,11 @@ const styles = StyleSheet.create({
   title: { ...typography.hero, color: colors.play, textAlign: 'center' },
   footer: { padding: spacing.md, gap: spacing.md },
   recordingFooter: { paddingBottom: 62 },
-  actions: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md },
-  actionColumn: { flex: 1, minWidth: 0, gap: spacing.xs },
+  actions: { gap: spacing.md },
   button: { flexShrink: 1, flexGrow: 1, minHeight: 56, padding: spacing.md,
     justifyContent: 'center', alignItems: 'center', backgroundColor: colors.play, borderRadius: radius.lg },
   secondary: { flexGrow: 0, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
-  equalButton: { minHeight: 80,
+  equalButton: { flexGrow: 0, flexShrink: 0, alignSelf: 'stretch', minHeight: 64,
     paddingVertical: spacing.lg, paddingHorizontal: spacing.sm },
   answerButtonText: { fontSize: 22, lineHeight: 28 },
   buttonText: { ...typography.body, fontFamily: 'Inter_900Black', color: colors.white, textAlign: 'center' },

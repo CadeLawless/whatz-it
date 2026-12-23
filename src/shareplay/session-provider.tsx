@@ -222,12 +222,12 @@ export function SharePlayProvider({ children }: PropsWithChildren) {
     cards: async (deckId) => {
       const deck = catalogRef.current.getDeckById(deckId);
       if (!canShareDeck(deck, ownedDeckIdsRef.current)) return null;
-      const eligibleIds = new Set(await loadRoundCardIds(deck!.cards, catalogRef.current.decks));
+      const eligibleIds = new Set(await loadRoundCardIds(deckId, deck!.cards, catalogRef.current.decks));
       return deck!.cards.filter((card) => eligibleIds.has(card.id))
         .map((card) => ({ answer: card.text, byline: card.byline ?? '' }));
     },
-    onCardSeen: (card) => {
-      void rememberSharedCard({ text: card.answer, byline: card.byline || undefined },
+    onCardSeen: (card, deckId) => {
+      void rememberSharedCard(deckId, { text: card.answer, byline: card.byline || undefined },
         catalogRef.current.decks);
     },
     availableDeckIds: () => catalogRef.current.decks

@@ -19,18 +19,19 @@ import { SharePlayReactionBar, SharePlayReactionBurst } from './round-reactions'
 import { SharePlayRolePickerSheet } from './role-picker-sheet';
 
 function Action({ label, disabled, secondary = false, lightBlue = false, onPress, equalWidth = false,
-  compact = false }: {
+  fullWidth = false, compact = false }: {
   label: string; disabled?: boolean; secondary?: boolean; lightBlue?: boolean;
-  onPress: () => void; equalWidth?: boolean; compact?: boolean;
+  onPress: () => void; equalWidth?: boolean; fullWidth?: boolean; compact?: boolean;
 }) {
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled}
     onPress={onPress} style={({ pressed }) => [styles.button, secondary && styles.secondaryButton,
       lightBlue && styles.lightBlueButton, equalWidth && styles.equalButton,
+      fullWidth && styles.passNPlayAnswerButton,
       compact && styles.compactButton,
       disabled && styles.disabled, pressed && styles.pressed]}>
     <Text numberOfLines={compact ? 2 : undefined} style={[styles.buttonText, secondary && styles.secondaryButtonText,
       lightBlue && styles.lightBlueButtonText,
-      equalWidth && styles.answerButtonText, compact && styles.compactButtonText]}>{label}</Text>
+      (equalWidth || fullWidth) && styles.answerButtonText, compact && styles.compactButtonText]}>{label}</Text>
   </Pressable>;
 }
 
@@ -155,10 +156,11 @@ export function SharePlayGameScreen() {
             </View>
             <View style={styles.footer}>
               {reactionBar}
-              {isTurnOwner && <View style={styles.answerActions}>
-                <Action label="PASS" secondary equalWidth disabled={!view.canAnswer}
+              {isTurnOwner && <View style={[styles.answerActions, passNPlay && styles.passNPlayAnswerActions]}>
+                <Action label={passNPlay ? 'SKIP' : 'PASS'} secondary equalWidth={!passNPlay}
+                  fullWidth={passNPlay} disabled={!view.canAnswer}
                   onPress={() => sharePlay.gameActions.answer('pass')} />
-                <Action label="CORRECT" equalWidth disabled={!view.canAnswer}
+                <Action label="CORRECT" equalWidth={!passNPlay} fullWidth={passNPlay} disabled={!view.canAnswer}
                   onPress={() => sharePlay.gameActions.answer('correct')} />
               </View>}
             </View>
@@ -303,12 +305,14 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border, backgroundColor: colors.background },
   nextPlayer: { ...typography.body, color: colors.play, fontFamily: 'Inter_900Black', textAlign: 'center' },
   answerActions: { flexDirection: 'row', gap: spacing.md },
+  passNPlayAnswerActions: { flexDirection: 'column' },
   resultsActionsRow: { flexDirection: 'row', gap: spacing.sm },
   button: { minHeight: 56, padding: spacing.md, borderRadius: radius.lg,
     justifyContent: 'center', alignItems: 'center', backgroundColor: colors.play },
   secondaryButton: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
   lightBlueButton: { backgroundColor: colors.playSoft },
   equalButton: { flex: 1, minHeight: 80 },
+  passNPlayAnswerButton: { flex: 0, alignSelf: 'stretch', minHeight: 64 },
   compactButton: { flex: 1, minWidth: 0, paddingHorizontal: spacing.sm, paddingVertical: spacing.sm },
   buttonText: { ...typography.body, fontFamily: 'Inter_900Black', color: colors.white, textAlign: 'center' },
   secondaryButtonText: { color: colors.ink },
