@@ -27,8 +27,8 @@ const bundleCatalog: PortableCatalog =
 /* DECK_MANAGER_CATALOG_START */
 {
     "schemaVersion": 5,
-    "revision": 91,
-    "updatedAt": "2026-12-21T05:57:47Z",
+    "revision": 92,
+    "updatedAt": "2026-12-28T15:38:58Z",
     "decks": [
         {
             "id": "celebrity-shuffle",
@@ -14492,9 +14492,9 @@ const bundleCatalog: PortableCatalog =
             "title": "Heroes",
             "description": "Saving the day never goes out of style. Guess these iconic heroes!",
             "coverImage": "assets/images/decks/baseline/e64c29e0e905e90ba205db0812119ab9896965a8482b40f456b1abf9b4f31776.webp",
-            "version": 4,
-            "cardContentVersion": 3,
-            "cardCount": 89,
+            "version": 5,
+            "cardContentVersion": 4,
+            "cardCount": 88,
             "featuredCards": [
                 {
                     "id": "superman",
