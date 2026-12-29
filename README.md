@@ -249,9 +249,9 @@ pull-request body to trace a publication end to end.
 
 ## Checks
 
-The canonical local and CI quality gate runs cacheless ESLint, TypeScript,
-the complete test suite, and a live read-only Bundled Catalog Baseline check,
-in that order. Set the production manifest URL before running it:
+The canonical local and CI quality gate runs Expo Doctor, cacheless ESLint,
+TypeScript, the complete test suite, and a live read-only Bundled Catalog
+Baseline check, in that order. Set the production manifest URL before running it:
 
 ```bash
 # PowerShell
@@ -262,7 +262,9 @@ npm run quality
 CATALOG_MANIFEST_URL=https://api.example.com/api/v1/catalog/manifest npm run quality
 ```
 
-The command fails clearly when `CATALOG_MANIFEST_URL` is missing. Live catalog
+For local runs, the baseline scripts also load `CATALOG_MANIFEST_URL` from an
+ignored `.env.local` file when present. The command fails clearly when that
+variable is missing. Live catalog
 requests make at most three attempts for transient network failures, timeouts,
 rate limiting, and server errors; invalid data and integrity failures fail
 immediately. To enable the same gate in GitHub Actions, create the repository
