@@ -2,69 +2,92 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  CARD_COOLDOWN_MS,
   cardContentKey,
-  getAvailableCardIds,
+  clearDeckCycle,
+  deckCardKey,
   getRoundCardPool,
   migrateDailyCardMemory,
+  migrateV2CardMemory,
   parseCardMemory,
 } from '@/game/daily-card-memory';
 
-describe('card cooldown memory', () => {
+describe('deck card cycles', () => {
   const now = new Date(2026, 6, 16, 12).getTime();
   const cards = [
-    { id: 'one', text: 'Same value' },
-    { id: 'two', text: 'Song', byline: 'Artist A' },
-    { id: 'three', text: 'Song', byline: 'Artist B' },
-    { id: 'four', text: 'Song' },
+    { id: 'one', text: 'First' },
+    { id: 'two', text: 'Second', byline: 'Artist' },
+    { id: 'three', text: 'Third' },
   ];
 
-  it('hides exact content across card IDs and decks for three full days', () => {
-    const memory = { [cardContentKey(cards[0])]: now };
-    assert.deepEqual(getAvailableCardIds([{ id: 'other-deck-id', text: 'Same value' }], memory, now + CARD_COOLDOWN_MS - 1), []);
-    assert.deepEqual(getAvailableCardIds([{ id: 'other-deck-id', text: 'Same value' }], memory, now + CARD_COOLDOWN_MS), ['other-deck-id']);
+  it('keeps cards seen months ago out of their deck until every card is seen', () => {
+    const memory = { [deckCardKey('deck', cards[0])]: now - 120 * 24 * 60 * 60 * 1000 };
+    const restored = parseCardMemory(JSON.stringify(memory), now);
+    assert.deepEqual(getRoundCardPool('deck', cards, restored, new Set()), {
+      cardIds: ['two', 'three'], cycleComplete: false,
+    });
+    assert.deepEqual(getRoundCardPool('other', cards, restored, new Set()), {
+      cardIds: ['one', 'two', 'three'], cycleComplete: false,
+    });
   });
 
-  it('requires both the value and byline to match exactly', () => {
-    const memory = { [cardContentKey(cards[1])]: now };
-    assert.deepEqual(getAvailableCardIds(cards, memory, now + 1), ['one', 'three', 'four']);
-    assert.deepEqual(getAvailableCardIds([{ id: 'other-deck', text: 'Song', byline: 'Artist A' }], memory, now + 1), []);
-    assert.deepEqual(getAvailableCardIds([{ id: 'case', text: 'Song', byline: 'artist A' }], memory, now + 1), ['case']);
-    assert.deepEqual(getAvailableCardIds([{ id: 'spacing', text: 'Song ', byline: 'Artist A' }], memory, now + 1), ['spacing']);
+  it('starts a fresh pass only when the deck is complete', () => {
+    const memory = Object.fromEntries(cards.map((card) => [deckCardKey('deck', card), now]));
+    assert.deepEqual(getRoundCardPool('deck', cards, memory, new Set()), {
+      cardIds: ['one', 'two', 'three'], cycleComplete: true,
+    });
+    assert.deepEqual(getRoundCardPool('deck', cards, memory, new Set([cardContentKey(cards[2])])), {
+      cardIds: ['one', 'two'], cycleComplete: true,
+    });
+    assert.deepEqual(getRoundCardPool('deck', cards, memory, new Set(cards.map(cardContentKey))), {
+      cardIds: ['one', 'two', 'three'], cycleComplete: true,
+    });
+    clearDeckCycle(memory, 'deck');
+    memory[deckCardKey('deck', cards[0])] = now + 1;
+    assert.deepEqual(getRoundCardPool('deck', cards, memory, new Set(cards.map(cardContentKey))), {
+      cardIds: ['two', 'three'], cycleComplete: false,
+    });
   });
 
-  it('recycles cooling cards only after the eligible pool is exhausted', () => {
-    const memory = {
-      [cardContentKey(cards[0])]: now,
-      [cardContentKey(cards[1])]: now,
-    };
-    assert.deepEqual(getRoundCardPool(cards, memory, new Set(), now + 1), ['three', 'four']);
-    assert.deepEqual(getRoundCardPool(cards, memory, new Set([cardContentKey(cards[2]), cardContentKey(cards[3])]), now + 1), ['one', 'two']);
-    assert.deepEqual(getRoundCardPool(cards, memory, new Set(cards.map(cardContentKey)), now + 1), []);
-    assert.deepEqual(getRoundCardPool(cards.slice(0, 2), memory, new Set(), now + 1), ['one', 'two']);
-    assert.deepEqual(getRoundCardPool([cards[0], { id: 'duplicate', text: cards[0].text }], {}, new Set(), now + 1), ['one']);
+  it('deduplicates equal content and excludes cards already shown in the round', () => {
+    const duplicate = { id: 'duplicate', text: 'First' };
+    assert.deepEqual(getRoundCardPool('deck', [cards[0], duplicate, cards[1]], {},
+      new Set([cardContentKey(cards[1])])), {
+      cardIds: ['one'], cycleComplete: false,
+    });
   });
 
-  it('keeps only valid, unexpired persisted observations', () => {
+  it('uses the remaining deck cards when every unseen card was already shown this round', () => {
+    const memory = { [deckCardKey('deck', cards[0])]: now };
+    assert.deepEqual(getRoundCardPool('deck', cards, memory, new Set(cards.map(cardContentKey))), {
+      cardIds: ['two', 'three'], cycleComplete: false,
+    });
+  });
+
+  it('loads only valid deck observations without expiring old ones', () => {
     const stored = JSON.stringify({
-      [cardContentKey(cards[0])]: now - CARD_COOLDOWN_MS,
-      [cardContentKey(cards[1])]: now - CARD_COOLDOWN_MS + 1,
-      [cardContentKey(cards[2])]: 'invalid',
+      [deckCardKey('deck', cards[0])]: now - 100 * 24 * 60 * 60 * 1000,
+      [deckCardKey('deck', cards[1])]: now + 1,
+      [cardContentKey(cards[2])]: now,
       invalid: now,
     });
     assert.deepEqual(parseCardMemory(stored, now), {
-      [cardContentKey(cards[1])]: now - CARD_COOLDOWN_MS + 1,
+      [deckCardKey('deck', cards[0])]: now - 100 * 24 * 60 * 60 * 1000,
     });
   });
 
-  it('migrates current-day IDs to content shared across decks', () => {
-    const legacy = JSON.stringify({
-      day: '2026-07-16',
-      seenCardIdsByDeck: { first: ['one', 'two'] },
+  it('migrates existing observations to each matching deck', () => {
+    const decks = [
+      { id: 'first', cards },
+      { id: 'second', cards: [{ id: 'elsewhere', text: 'First' }] },
+    ];
+    const v2 = JSON.stringify({ [cardContentKey(cards[0])]: now });
+    assert.deepEqual(migrateV2CardMemory(v2, decks, now), {
+      [deckCardKey('first', cards[0])]: now,
+      [deckCardKey('second', decks[1].cards[0])]: now,
     });
-    const decks = [{ id: 'first', cards }, { id: 'second', cards: [{ id: 'elsewhere', text: 'Same value' }] }];
-    const migrated = migrateDailyCardMemory(legacy, decks, new Date(2026, 6, 16, 12));
-    assert.deepEqual(getAvailableCardIds(decks[1].cards, migrated, now), []);
-    assert.deepEqual(migrateDailyCardMemory(legacy, decks, new Date(2026, 6, 17, 12)), {});
+    const v1 = JSON.stringify({ day: '2026-07-16', seenCardIdsByDeck: { first: ['one'] } });
+    assert.deepEqual(migrateDailyCardMemory(v1, decks, new Date(2026, 6, 16, 12)), {
+      [deckCardKey('first', cards[0])]: now,
+    });
   });
 });

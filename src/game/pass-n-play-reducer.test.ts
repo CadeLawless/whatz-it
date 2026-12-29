@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { initialRoundState, roundReducer } from './game-reducer';
+import { cardContentKey, deckCardKey, getRoundCardPool } from './daily-card-memory';
 import type { GameMode, RoundAction } from './game-types';
 
 function start(mode: GameMode = 'pass-n-play', cardOrder = ['one', 'two']) {
@@ -17,6 +18,40 @@ function correctFeedback(cardOrder = ['one', 'two']) {
 }
 
 describe('Pass n\' Play round transitions', () => {
+  it('keeps the timer running and starts another deck pass when cards run out', () => {
+    const cards = [{ id: 'one', text: 'One' }, { id: 'two', text: 'Two' }];
+    let state = start();
+    state = roundReducer(state, { type: 'ANSWER', outcome: 'passed', now: 2_000 });
+    state = roundReducer(state, { type: 'ADVANCE', now: 2_300 });
+    state = roundReducer(state, { type: 'ANSWER', outcome: 'passed', now: 3_000 });
+    const pool = getRoundCardPool('animals', cards, {
+      [deckCardKey('animals', cards[0])]: 1_000,
+      [deckCardKey('animals', cards[1])]: 2_300,
+    }, new Set(cards.map(cardContentKey)));
+    assert.equal(pool.cycleComplete, true);
+    assert.deepEqual(pool.cardIds, ['one', 'two']);
+    state = roundReducer(state, { type: 'ADVANCE', now: 3_300, replenishedCardOrder: pool.cardIds });
+    assert.equal(state.status, 'playing');
+    assert.equal(state.currentCardIndex, 2);
+    assert.deepEqual(state.cardOrder, ['one', 'two', 'one', 'two']);
+    assert.equal(state.endsAt, 61_000);
+
+    const correct = roundReducer(start('pass-n-play', ['one']), {
+      type: 'ANSWER', outcome: 'correct', now: 2_000,
+    });
+    const handoff = roundReducer(correct, { type: 'ADVANCE', now: 2_300 });
+    const oneCardPool = getRoundCardPool('animals', cards.slice(0, 1), {
+      [deckCardKey('animals', cards[0])]: 1_000,
+    }, new Set([cardContentKey(cards[0])]));
+    const revealed = roundReducer(handoff, {
+      type: 'REVEAL', now: 3_000, replenishedCardOrder: oneCardPool.cardIds,
+    });
+    assert.equal(revealed.status, 'playing');
+    assert.equal(revealed.currentCardIndex, 1);
+    assert.equal(revealed.endsAt, 61_000);
+    assert.equal(roundReducer(revealed, { type: 'EXPIRE', now: 61_000, endsAt: 61_000 }).status, 'finished');
+  });
+
   it('defaults existing configuration to Classic', () => {
     const configured = roundReducer(initialRoundState, {
       type: 'CONFIGURE', deckId: 'animals', durationSeconds: 60, cardOrder: ['one'],

@@ -8,7 +8,7 @@ import {
   parseStoredRoundDuration,
   serializeRoundDurationPreference,
 } from './round-duration';
-import { shuffle } from './shuffle';
+import { shuffle, shuffleAvoidingFirst } from './shuffle';
 import {
   createTiltDetectorState,
   ANDROID_TILT_CONFIG,
@@ -171,6 +171,12 @@ describe('roundReducer', () => {
 });
 
 describe('shuffle', () => {
+  it('avoids showing the just-finished card first in a new pass when possible', () => {
+    const next = shuffleAvoidingFirst(['one', 'two', 'three'], 'two', () => 0);
+    assert.notEqual(next[0], 'two');
+    assert.deepEqual([...next].sort(), ['one', 'three', 'two'].sort());
+    assert.deepEqual(shuffleAvoidingFirst(['one'], 'one', () => 0), ['one']);
+  });
   it('does not mutate the source and preserves all cards', () => {
     const source = ['one', 'two', 'three'];
     const shuffled = shuffle(source, () => 0);
