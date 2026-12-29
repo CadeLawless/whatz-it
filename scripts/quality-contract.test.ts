@@ -7,15 +7,16 @@ import { describe, it } from 'node:test';
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('canonical quality contract', () => {
-  it('runs cacheless lint, typecheck, all tests, and the live baseline check in order', async () => {
+  it('runs Expo Doctor, cacheless lint, typecheck, all tests, and the live baseline check in order', async () => {
     const packageJson = JSON.parse(
       await readFile(resolve(repositoryRoot, 'package.json'), 'utf8'),
     ) as { scripts: Record<string, string> };
 
+    assert.equal(packageJson.scripts.doctor, 'expo-doctor');
     assert.equal(packageJson.scripts['lint:cacheless'], 'eslint . --no-cache');
     assert.equal(
       packageJson.scripts.quality,
-      'npm run lint:cacheless && npm run typecheck && npm test && npm run catalog:baseline:check',
+      'npm run doctor && npm run lint:cacheless && npm run typecheck && npm test && npm run catalog:baseline:check',
     );
   });
 
